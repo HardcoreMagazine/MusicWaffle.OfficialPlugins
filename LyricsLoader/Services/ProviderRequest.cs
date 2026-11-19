@@ -57,6 +57,14 @@ internal sealed partial class ProviderRequest
     }
     
     /// <summary>
+    /// The web address of the request for the values of a track
+    /// </summary>
+    public string GetUrl(IReadOnlyDictionary<string, string> values)
+    {
+        return UrlTemplate.Render(_config.Url, values);
+    }
+    
+    /// <summary>
     /// The values of "take" for the song that fits the track, null when the server has no song that fits
     /// </summary>
     /// <exception cref="HttpRequestException">The server did not give a usable answer</exception>
@@ -104,7 +112,6 @@ internal sealed partial class ProviderRequest
         }
         
         string? plain;
-        string? synced = null;
         if (_isJson)
         {
             using var document = ParseJson(response);
@@ -115,14 +122,19 @@ internal sealed partial class ProviderRequest
             }
             
             plain = Clean(ReadText(item.Value, _config.Plain));
-            synced = Clean(ReadText(item.Value, _config.Synced));
+            if (plain == null)
+            {
+                // only synced lyrics: the text without its timestamps is the plain lyrics. Synced lyrics are never kept
+                var synced = Clean(ReadText(item.Value, _config.Synced));
+                plain = synced == null ? null : LyricsText.Normalize(LyricsText.StripTimestamps(synced));
+            }
         }
         else
         {
             plain = ExtractPlain(Decode(response));
         }
         
-        return plain == null && synced == null ? null : new LyricsResult { Source = source, Plain = plain, Synced = synced };
+        return plain == null ? null : new LyricsResult { Source = source, Plain = plain };
     }
     
     private static void Validate(RequestConfig config, bool isLookup)
@@ -162,7 +174,7 @@ internal sealed partial class ProviderRequest
     private async Task<HTTPResponse?> GetAsync(IPluginHTTP http, IReadOnlyDictionary<string, string> headers, 
         IReadOnlyDictionary<string, string> values, CancellationToken cancellationToken)
     {
-        var url = UrlTemplate.Render(_config.Url, values);
+        var url = GetUrl(values);
         var merged = new Dictionary<string, string>(headers, StringComparer.OrdinalIgnoreCase);
         foreach (var pair in _config.Headers)
         {
@@ -176,10 +188,40 @@ internal sealed partial class ProviderRequest
         }
         if (!response.IsSuccess)
         {
-            throw new HttpRequestException($"{url} answered {response.StatusCode}.", null, (System.Net.HttpStatusCode)response.StatusCode);
+            throw new HttpRequestException($"{url} answered {response.StatusCode}{DescribeRefusal(response)}.",
+                null, (System.Net.HttpStatusCode)response.StatusCode);
         }
         
         return response;
+    }
+    
+    /// <summary>
+    /// For the log: the headers that tell who answered and the beginning of the page, so a block by a firewall can be told from a missing page
+    /// </summary>
+    private static string DescribeRefusal(HTTPResponse response)
+    {
+        var details = new List<string>();
+        foreach (var name in new[] { "server", "cf-mitigated", "cf-ray", "content-type" })
+        {
+            var header = response.Headers.FirstOrDefault(x => x.Key.Equals(name, StringComparison.OrdinalIgnoreCase));
+            if (header.Key != null)
+            {
+                details.Add($"{name}: {header.Value}");
+            }
+        }
+        
+        var body = string.Empty;
+        if (response.Data.Length > 0 && response.ContentType.StartsWith("text/", StringComparison.OrdinalIgnoreCase))
+        {
+            body = WhiteSpaceRegex().Replace(response.Body[..Math.Min(response.Body.Length, 600)], " ").Trim();
+            body = body.Length > 200 ? body[..200] : body;
+        }
+        if (body.Length > 0)
+        {
+            details.Add($"page: {body}");
+        }
+        
+        return details.Count > 0 ? $" ({string.Join("; ", details)})" : string.Empty;
     }
     
     private static JsonDocument ParseJson(HTTPResponse response)
@@ -259,6 +301,9 @@ internal sealed partial class ProviderRequest
         
         return cleaned;
     }
+    
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex WhiteSpaceRegex();
     
     [GeneratedRegex(@"charset\s*=\s*[""']?(?<name>[A-Za-z0-9_\-:.]+)", RegexOptions.IgnoreCase)]
     private static partial Regex MetaCharsetRegex();

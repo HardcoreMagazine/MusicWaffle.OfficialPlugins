@@ -1,16 +1,20 @@
 {
   "Menu_FindLyrics": "Find lyrics",
   "Menu_AutoTagLyrics": "Lyrics",
+  "Menu_Source": "Source",
+  "Menu_SourceFile": "File",
+  "Menu_Embed": "Embed into file",
+  "Menu_NextProvider": "Next provider",
+  "Menu_MarkNoLyrics": "Mark as having no lyrics",
+  "Menu_DeleteAndRetry": "Delete lyrics and retry search",
+  
   "Editor_FindLyrics": "Find lyrics",
+  "Editor_MarkNoLyrics": "Mark as having no lyrics",
+  "Editor_UnmarkNoLyrics": "Remove the no-lyrics mark",
   
   "Settings_Title": "Lyrics",
   "Settings_AutoPreview": "Show lyrics of the playing track when it has none",
-  "Settings_AutoPreviewHint": "Found lyrics are only shown: they are not written into the file until you save them.",
+  "Settings_AutoPreviewHint": "Found lyrics are only shown. To write them into the file right-click the lyrics and choose Embed into file.",
   "Settings_Sources": "Sources",
-  "Settings_SourcesHint": "Only the artist, title, album and length of a track are sent. The sources are asked from the top, the first one that has lyrics wins. To add or change a source put a JSON file with its description into this folder, then switch the plugin off and on:",
-  
-  "Message_Title": "Lyrics",
-  "Message_NoTags": "The track needs a title and an artist to look for lyrics.",
-  "Message_NotFound": "No lyrics found for this track.",
-  "Message_Failed": "Could not get the lyrics:"
+  "Settings_SourcesHint": "Only the artist, title, album and length of a track are sent. The sources are asked from the top, the first one that has lyrics wins. To add or change a source put a JSON file with its description into this folder, then switch the plugin off and on:"
 }

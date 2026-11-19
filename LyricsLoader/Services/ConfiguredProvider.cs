@@ -78,9 +78,11 @@ internal sealed class ConfiguredProvider : ILyricsProvider
         LyricsResult? result = null;
         Exception? failure = null;
         var answered = false;
+        var asked = new HashSet<string>(StringComparer.Ordinal);
         foreach (var request in _requests)
         {
-            if (result == null)
+            // another request for the same address (a title that has no brackets to cut off) would get the same answer
+            if (result == null && asked.Add(request.GetUrl(values)))
             {
                 try
                 {

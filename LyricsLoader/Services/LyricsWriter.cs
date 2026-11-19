@@ -5,7 +5,8 @@ using MusicWaffle.Plugins.Services;
 namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 
 /// <summary>
-/// Writes found lyrics into a track file. Lyrics that are in the file already are never replaced
+/// Writes found lyrics into a track file, as unsynchronized lyrics only. Lyrics that are in the file already are never
+/// replaced by a search; only "ClearAsync" removes them
 /// </summary>
 internal sealed class LyricsWriter
 {
@@ -27,11 +28,20 @@ internal sealed class LyricsWriter
                        && string.IsNullOrWhiteSpace(details.SyncedLyrics);
         if (canWrite)
         {
-            // a text that is null is not touched: a provider with synced lyrics only writes the synced ones
-            await _tracks.WriteAsync(location, new TrackChanges { UnsyncedLyrics = result.Plain, SyncedLyrics = result.Synced }, cancellationToken)
+            // only the plain text: the synced lyrics of the file are not touched (there are none, see "canWrite")
+            await _tracks.WriteAsync(location, new TrackChanges { UnsyncedLyrics = result.Plain }, cancellationToken)
                 .ConfigureAwait(false);
         }
         
         return canWrite;
+    }
+    
+    /// <summary>
+    /// Removes the lyrics (plain and synced) from the file
+    /// </summary>
+    public Task ClearAsync(string location, CancellationToken cancellationToken)
+    {
+        // an empty text removes the lyrics of its kind
+        return _tracks.WriteAsync(location, new TrackChanges { UnsyncedLyrics = string.Empty, SyncedLyrics = string.Empty }, cancellationToken);
     }
 }

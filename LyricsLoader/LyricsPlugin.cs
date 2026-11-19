@@ -1,6 +1,5 @@
 ﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 using MusicWaffle.Plugins;
-using MusicWaffle.Plugins.Services;
 
 namespace MusicWaffle.OfficialPlugins.LyricsLoader;
 
@@ -17,6 +16,7 @@ public sealed class LyricsPlugin : IPlugin
     private PluginTexts? _texts;
     private LyricsSettings? _settings;
     private LyricsEditorButton? _editorButton;
+    private LyricsPreview? _preview;
     private LyricsAutoPreview? _autoPreview;
     
     public Task InitializeAsync(IPluginContext context, CancellationToken cancellationToken)
@@ -37,14 +37,18 @@ public sealed class LyricsPlugin : IPlugin
         
         var finder = new LyricsFinder(providers, _settings, context.Log);
         var writer = new LyricsWriter(context.Tracks);
-        var messages = new LyricsMessages(context, _texts);
+        var marks = new LyricsMarks(context.DataFolder, context.Log);
         
-        new LyricsMenu(context, _texts, finder, writer, messages, _shutdown.Token).Register();
+        _preview = new LyricsPreview(context);
+        _preview.Start();
         
-        _editorButton = new LyricsEditorButton(context, _texts, finder, messages, _shutdown.Token);
+        var actions = new LyricsActions(context, finder, writer, _preview, marks, _shutdown.Token);
+        new LyricsMenu(context, _texts, actions, _preview, marks).Register();
+        
+        _editorButton = new LyricsEditorButton(context, _texts, finder, marks, actions, _shutdown.Token);
         _editorButton.Register();
         
-        _autoPreview = new LyricsAutoPreview(context, _settings, finder);
+        _autoPreview = new LyricsAutoPreview(context, _settings, finder, _preview, marks);
         _autoPreview.Start();
         
         context.LanguageChanged += OnLanguageChanged;
@@ -59,6 +63,7 @@ public sealed class LyricsPlugin : IPlugin
         }
         
         _autoPreview?.Stop();
+        _preview?.Stop();
         _shutdown.Cancel();
         return Task.CompletedTask;
     }

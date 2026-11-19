@@ -1,82 +1,103 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
-using MusicWaffle.Plugins;
+﻿using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 
 namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 
 /// <summary>
-/// "Find lyrics" in the right-click menu of the lyrics pane and in the Auto-tag submenu of a track.
-/// Only a track without lyrics shows the item
+/// The menu items of the plugin. In the right-click menu of the lyrics pane what is offered depends on the track:
+/// lyrics in the file or the track marked as having none: "Delete lyrics and retry search"; no lyrics and no preview: "Find lyrics"
+/// and "Mark as having no lyrics"; no lyrics and a preview shown: "Embed into file", "Next provider", "Mark as having no lyrics".
+/// "Lyrics" in the Auto-tag submenu of a track finds lyrics for a track that has none
 /// </summary>
 internal sealed class LyricsMenu
 {
-    private const string LyricsPaneID = "lyrics.find";
-    private const string AutoTagID = "lyrics.autotag";
-    
     private readonly IPluginContext _context;
     private readonly PluginTexts _texts;
-    private readonly LyricsFinder _finder;
-    private readonly LyricsWriter _writer;
-    private readonly LyricsMessages _messages;
-    private readonly CancellationToken _shutdown;
+    private readonly LyricsActions _actions;
+    private readonly LyricsPreview _preview;
+    private readonly LyricsMarks _marks;
     
-    public LyricsMenu(IPluginContext context, PluginTexts texts, LyricsFinder finder, LyricsWriter writer, LyricsMessages messages, CancellationToken shutdown)
+    public LyricsMenu(IPluginContext context, PluginTexts texts, LyricsActions actions, LyricsPreview preview, LyricsMarks marks)
     {
         _context = context;
         _texts = texts;
-        _finder = finder;
-        _writer = writer;
-        _messages = messages;
-        _shutdown = shutdown;
+        _actions = actions;
+        _preview = preview;
+        _marks = marks;
     }
     
     public void Register()
     {
-        _context.Menu.Add(MenuSlot.Lyrics, CreateItem(LyricsPaneID, "Menu_FindLyrics"));
-        _context.Menu.Add(MenuSlot.TrackAutoTag, CreateItem(AutoTagID, "Menu_AutoTagLyrics"));
+        // a label, not a command: where the lyrics shown come from
+        _context.Menu.Add(MenuSlot.Lyrics, new MenuItemDescriptor
+        {
+            ID = "lyrics.source",
+            Text = _texts["Menu_Source"],
+            GetText = GetSourceText,
+            IsVisible = HasSource,
+            IsEnabled = _ => false,
+            Execute = _ => Task.CompletedTask
+        });
+        _context.Menu.Add(MenuSlot.Lyrics, CreateItem("lyrics.find", "Menu_FindLyrics",
+            menu => IsWithoutLyrics(menu) && !IsPreviewShown(menu), menu => _actions.FindAsync(menu.Tracks[0])));
+        _context.Menu.Add(MenuSlot.Lyrics, CreateItem("lyrics.embed", "Menu_Embed",
+            menu => IsWithoutLyrics(menu) && IsPreviewShown(menu), menu => _actions.EmbedAsync(menu.Tracks[0])));
+        _context.Menu.Add(MenuSlot.Lyrics, CreateItem("lyrics.next", "Menu_NextProvider",
+            menu => IsWithoutLyrics(menu) && IsPreviewShown(menu), menu => _actions.NextAsync(menu.Tracks[0])));
+        _context.Menu.Add(MenuSlot.Lyrics, CreateItem("lyrics.mark", "Menu_MarkNoLyrics",
+            IsWithoutLyrics, menu => _actions.MarkAsync(menu.Tracks[0].Location)));
+        _context.Menu.Add(MenuSlot.Lyrics, CreateItem("lyrics.retry", "Menu_DeleteAndRetry",
+            CanRetry, menu => _actions.DeleteAndRetryAsync(menu.Tracks[0])));
+        
+        _context.Menu.Add(MenuSlot.TrackAutoTag, CreateItem("lyrics.autotag", "Menu_AutoTagLyrics",
+            menu => menu.Tracks.Count == 1 && !menu.Tracks[0].HasLyrics, menu => _actions.FindAsync(menu.Tracks[0])));
     }
     
-    private MenuItemDescriptor CreateItem(string id, string textKey)
+    private MenuItemDescriptor CreateItem(string id, string textKey, Func<MenuContext, bool> isVisible, Func<MenuContext, Task> execute)
     {
         return new MenuItemDescriptor
         {
             ID = id,
             Text = _texts[textKey],
             GetText = _ => _texts[textKey],
-            IsVisible = menu => menu.Tracks.Count == 1 && !menu.Tracks[0].HasLyrics,
-            Execute = menu => menu.Tracks.Count == 1 ? FindAsync(menu.Tracks[0]) : Task.CompletedTask
+            IsVisible = isVisible,
+            Execute = execute
         };
     }
     
-    private async Task FindAsync(TrackInfo track)
+    /// <summary>
+    /// The lyrics come from the file or from the preview
+    /// </summary>
+    private bool HasSource(MenuContext menu)
     {
-        var query = LyricsQuery.From(track);
-        if (query == null)
-        {
-            await _messages.NoTagsAsync().ConfigureAwait(false);
-        }
-        else
-        {
-            try
-            {
-                var result = await _finder.FindAsync(query, false, _shutdown).ConfigureAwait(false);
-                if (result == null)
-                {
-                    await _messages.NotFoundAsync().ConfigureAwait(false);
-                }
-                else
-                {
-                    await _writer.WriteAsync(track.Location, result, _shutdown).ConfigureAwait(false);
-                }
-            }
-            catch (OperationCanceledException) when (_shutdown.IsCancellationRequested)
-            {
-                // the plugin is stopping
-            }
-            catch (Exception ex)
-            {
-                await _messages.FailedAsync(ex).ConfigureAwait(false);
-            }
-        }
+        return menu.Tracks.Count == 1 && (menu.Tracks[0].HasLyrics || _preview.Get(menu.Tracks[0].Location) != null);
+    }
+    
+    private string GetSourceText(MenuContext menu)
+    {
+        var track = menu.Tracks[0];
+        var source = track.HasLyrics ? _texts["Menu_SourceFile"] : _preview.Get(track.Location)?.Source ?? string.Empty;
+        return $"{_texts["Menu_Source"]}: {source}";
+    }
+    
+    /// <summary>
+    /// One track whose file has no lyrics and that the user did not mark as having none
+    /// </summary>
+    private bool IsWithoutLyrics(MenuContext menu)
+    {
+        return menu.Tracks.Count == 1 && !menu.Tracks[0].HasLyrics && !_marks.IsMarked(menu.Tracks[0].Location);
+    }
+    
+    private bool IsPreviewShown(MenuContext menu)
+    {
+        return menu.Tracks.Count == 1 && _preview.Get(menu.Tracks[0].Location) != null;
+    }
+    
+    /// <summary>
+    /// One track whose file has lyrics, or that the user marked as having none
+    /// </summary>
+    private bool CanRetry(MenuContext menu)
+    {
+        return menu.Tracks.Count == 1 && (menu.Tracks[0].HasLyrics || _marks.IsMarked(menu.Tracks[0].Location));
     }
 }

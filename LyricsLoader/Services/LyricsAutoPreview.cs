@@ -6,27 +6,29 @@ namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 
 /// <summary>
 /// When a track without lyrics starts to play, looks for them and shows them in the lyrics pane as a preview:
-/// nothing is written into the file (the user can save the text from the pane). Plain text only: a preview has no timestamps
+/// nothing is written into the file (the menu of the pane embeds them). Plain text only: a preview has no timestamps.
+/// A track the user marked as having no lyrics is left alone
 /// </summary>
 internal sealed class LyricsAutoPreview
 {
     // skipping through tracks must not ask the servers for every one of them: the track has to play for two seconds
     private const int StartDelayMs = 2000;
     
-    // the lyrics pane may not be ready when the answer comes
-    private const int RetryDelayMs = 1500;
-    
     private readonly IPluginContext _context;
     private readonly LyricsSettings _settings;
     private readonly LyricsFinder _finder;
+    private readonly LyricsPreview _preview;
+    private readonly LyricsMarks _marks;
     
     private CancellationTokenSource? _current;
     
-    public LyricsAutoPreview(IPluginContext context, LyricsSettings settings, LyricsFinder finder)
+    public LyricsAutoPreview(IPluginContext context, LyricsSettings settings, LyricsFinder finder, LyricsPreview preview, LyricsMarks marks)
     {
         _context = context;
         _settings = settings;
         _finder = finder;
+        _preview = preview;
+        _marks = marks;
     }
     
     public void Start()
@@ -63,14 +65,13 @@ internal sealed class LyricsAutoPreview
             await Task.Delay(StartDelayMs, cancellationToken).ConfigureAwait(false);
             
             var track = GetActiveTrack(location);
-            var query = track != null && !track.HasLyrics ? LyricsQuery.From(track) : null;
+            var query = track != null && !track.HasLyrics && !_marks.IsMarked(location) ? LyricsQuery.From(track) : null;
             if (query != null)
             {
                 var result = await _finder.FindAsync(query, true, cancellationToken).ConfigureAwait(false);
-                var text = result?.Plain ?? (result?.Synced != null ? LyricsText.StripTimestamps(result.Synced) : null);
-                if (!string.IsNullOrWhiteSpace(text))
+                if (result != null)
                 {
-                    await ShowAsync(location, text, cancellationToken).ConfigureAwait(false);
+                    await _preview.ShowAsync(location, result, cancellationToken).ConfigureAwait(false);
                 }
             }
         }
@@ -82,19 +83,6 @@ internal sealed class LyricsAutoPreview
         {
             // a track without a preview is nothing to bother the user with: no network is a normal thing
             _context.Log.Info($"No lyrics preview for '{location}': {ex.Message}");
-        }
-    }
-    
-    private async Task ShowAsync(string location, string text, CancellationToken cancellationToken)
-    {
-        var shown = await _context.Tracks.SetLyricsPreviewAsync(location, text).ConfigureAwait(false);
-        if (!shown)
-        {
-            await Task.Delay(RetryDelayMs, cancellationToken).ConfigureAwait(false);
-            if (GetActiveTrack(location) != null)
-            {
-                await _context.Tracks.SetLyricsPreviewAsync(location, text).ConfigureAwait(false);
-            }
         }
     }
     

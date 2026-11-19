@@ -55,7 +55,8 @@ internal sealed class RequestConfig
     public string? Plain { get; init; }
     
     /// <summary>
-    /// Json: the path of the synced lyrics (LRC text) in the chosen result
+    /// Json: the path of the synced lyrics (LRC text) in the chosen result. Used only when there is no plain text:
+    /// the lyrics are kept without their timestamps
     /// </summary>
     public string? Synced { get; init; }
     

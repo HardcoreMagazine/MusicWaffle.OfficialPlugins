@@ -3,7 +3,8 @@
 namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 
 /// <summary>
-/// The few messages the user gets when a search he asked for did not give lyrics
+/// The few messages and questions the user gets while he works with the lyrics. A failure (no network, a server that
+/// refuses) is no message: it is logged and the track is treated as one without lyrics
 /// </summary>
 internal sealed class LyricsMessages
 {
@@ -26,12 +27,17 @@ internal sealed class LyricsMessages
         return _context.UI.ShowMessageAsync(_texts["Message_Title"], _texts["Message_NotFound"]);
     }
     
-    /// <summary>
-    /// Logs the exception and tells the user in a short way
-    /// </summary>
-    public Task FailedAsync(Exception exception)
+    public Task NoMoreAsync()
     {
-        _context.Log.Error("Lyrics search failed", exception);
-        return _context.UI.ShowMessageAsync(_texts["Message_Title"], $"{_texts["Message_Failed"]} {exception.Message}");
+        return _context.UI.ShowMessageAsync(_texts["Message_Title"], _texts["Message_NoMore"]);
+    }
+    
+    /// <summary>
+    /// False when the user does not want the lyrics of the file deleted
+    /// </summary>
+    public Task<bool> ConfirmDeleteAsync()
+    {
+        return _context.UI.ConfirmAsync(_texts["Message_Title"], _texts["Message_ConfirmDelete"], 
+            _texts["Message_DeleteAndSearch"], _texts["Message_Cancel"]);
     }
 }

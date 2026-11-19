@@ -1,7 +1,8 @@
 ﻿namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
 
 /// <summary>
-/// Lyrics a provider found. At least one of the texts is not null
+/// Lyrics a provider found. Only plain (unsynchronized) lyrics are kept: the timing of synced lyrics is often wrong, so the
+/// plugin never writes it. Synced lyrics of a provider are turned into plain text (the timestamps are cut off)
 /// </summary>
 internal sealed class LyricsResult
 {
@@ -11,12 +12,7 @@ internal sealed class LyricsResult
     public required string Source { get; init; }
     
     /// <summary>
-    /// Plain lyrics, null = the provider has none
+    /// The lyrics, line by line, without timestamps
     /// </summary>
-    public string? Plain { get; init; }
-    
-    /// <summary>
-    /// LRC text, "[mm:ss.xx] text" per line, null = the provider has none
-    /// </summary>
-    public string? Synced { get; init; }
+    public required string Plain { get; init; }
 }
