@@ -1,0 +1,16 @@
+{
+    "name": "lyrics.ovh",
+    "description": "Free plain lyrics by artist and title.",
+    "quality": 50,
+    "variables": {
+        "title": { "type": "title", "filters": [ "strip brackets" ] },
+        "artist": { "type": "artist", "filters": [ ["before", " feat.", " ft.", " featuring "] ] }
+    },
+    "requests": [
+        {
+            "url": "https://api.lyrics.ovh/v1/{artist}/{title}",
+            "plain": "lyrics",
+            "filters": [ ["regex", "^Paroles de la chanson .*?\\r?\\n", "", "i"], "collapse lines" ]
+        }
+    ]
+}

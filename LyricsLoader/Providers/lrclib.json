@@ -1,0 +1,29 @@
+{
+    "name": "LRCLIB",
+    "description": "Open lyrics database with synced lyrics. Searches for \"artist - title\" first, then looks the track up by artist, title, album and length, then searches by fields.",
+    "quality": 90,
+    "requests": [
+        {
+            "url": "https://lrclib.net/api/search?q={query}",
+            "candidates": "",
+            "match": { "title": "trackName", "artist": "artistName", "duration": "duration", "durationTolerance": 5 },
+            "plain": "plainLyrics",
+            "synced": "syncedLyrics",
+            "skip": "instrumental"
+        },
+        {
+            "url": "https://lrclib.net/api/get?artist_name={artist}&track_name={title}&album_name={album}&duration={duration}",
+            "plain": "plainLyrics",
+            "synced": "syncedLyrics",
+            "skip": "instrumental"
+        },
+        {
+            "url": "https://lrclib.net/api/search?artist_name={artist}&track_name={title}",
+            "candidates": "",
+            "match": { "title": "trackName", "artist": "artistName", "duration": "duration", "durationTolerance": 5 },
+            "plain": "plainLyrics",
+            "synced": "syncedLyrics",
+            "skip": "instrumental"
+        }
+    ]
+}

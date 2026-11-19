@@ -1,0 +1,10 @@
+{
+  "id": "lyrics",
+  "name": "Lyrics",
+  "version": "1.0.0",
+  "author": "MusicWaffle",
+  "description": "Finds lyrics for tracks that have none: open APIs first (LRCLIB, NetEase, lyrics.ovh), the pages of Genius as a backup. Sources are JSON files you can add or change",
+  "apiVersion": 1,
+  "entry": "MusicWaffle.OfficialPlugins.LyricsLoader.dll",
+  "permissions": ["network", "playback.read", "tracks.read", "tracks.write"]
+}

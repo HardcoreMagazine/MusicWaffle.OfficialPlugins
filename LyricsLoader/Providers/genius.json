@@ -1,0 +1,49 @@
+{
+    "name": "Genius",
+    "description": "Lyrics read from the pages of genius.com (backup source: no open API, the site does not allow it in its terms).",
+    "quality": 40,
+    "variables": {
+        "cleanArtist": { "type": "artist", "filters": [ ["before", " feat.", " ft.", " featuring "] ] },
+        "cleanTitle": { "type": "title", "filters": [ "strip brackets" ] }
+    },
+    "lookup": [
+        {
+            "url": "https://genius.com/api/search/song?q={query}&per_page=10",
+            "candidates": "response.sections.0.hits",
+            "item": "result",
+            "match": { "title": "title", "artist": "primary_artist.name" },
+            "require": [ { "path": "lyrics_state", "is": "complete" } ],
+            "skip": "instrumental",
+            "take": { "url": "url" }
+        },
+        {
+            "url": "https://genius.com/api/search/song?q={cleanArtist}%20{cleanTitle}&per_page=10",
+            "candidates": "response.sections.0.hits",
+            "item": "result",
+            "match": { "title": "title", "artist": "primary_artist.name" },
+            "require": [ { "path": "lyrics_state", "is": "complete" } ],
+            "skip": "instrumental",
+            "take": { "url": "url" }
+        }
+    ],
+    "requests": [
+        {
+            "url": "{url|raw}",
+            "format": "html",
+            "extract": [
+                {
+                    "element": "div[data-lyrics-container=true]",
+                    "exclude": [ "[data-exclude-from-selection=true]" ],
+                    "filters": [ "strip html", "decode html" ]
+                },
+                {
+                    "pattern": "lyricsData\\\\\":\\{\\\\\"body\\\\\":\\{\\\\\"html\\\\\":\\\\\"(?<lyrics>.*?)(?<!\\\\)\\\\\"\\}",
+                    "options": "s",
+                    "filters": [ "unescape", "unescape", "strip html", "decode html" ]
+                }
+            ],
+            "filters": [ "collapse lines" ],
+            "minLength": 10
+        }
+    ]
+}

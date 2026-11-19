@@ -1,0 +1,31 @@
+{
+    "name": "NetEase Cloud Music",
+    "description": "Large catalogue with synced lyrics. Searches for \"artist - title\", then for the cleaned up title; takes a song of about the same length.",
+    "quality": 70,
+    "variables": {
+        "cleanArtist": { "type": "artist", "filters": [ ["before", " feat.", " ft.", " featuring "] ] },
+        "cleanTitle": { "type": "title", "filters": [ "strip brackets" ] }
+    },
+    "lookup": [
+        {
+            "url": "https://music.163.com/api/search/get?s={query}&type=1&limit=10&offset=0",
+            "candidates": "result.songs",
+            "match": { "title": "name", "artist": "artists.*.name", "duration": "duration", "durationDivisor": 1000, "durationTolerance": 5 },
+            "take": { "id": "id" }
+        },
+        {
+            "url": "https://music.163.com/api/search/get?s={cleanArtist}%20{cleanTitle}&type=1&limit=10&offset=0",
+            "candidates": "result.songs",
+            "match": { "title": "name", "artist": "artists.*.name", "duration": "duration", "durationDivisor": 1000, "durationTolerance": 5 },
+            "take": { "id": "id" }
+        }
+    ],
+    "requests": [
+        {
+            "url": "https://music.163.com/api/song/lyric?id={id}&lv=1",
+            "synced": "lrc.lyric",
+            "validations": [ ["not contains", "纯音乐"] ],
+            "filters": [ ["regex", "^\\[[^\\]]*\\]\\s*[\\u4e00-\\u9fff]{1,8}\\s*[:：].*(?:\\r?\\n|$)", "", "m"] ]
+        }
+    ]
+}
