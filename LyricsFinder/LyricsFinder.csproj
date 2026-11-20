@@ -4,8 +4,8 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <AssemblyName>MusicWaffle.OfficialPlugins.LyricsLoader</AssemblyName>
-        <RootNamespace>MusicWaffle.OfficialPlugins.LyricsLoader</RootNamespace>
+        <AssemblyName>MusicWaffle.OfficialPlugins.LyricsFinder</AssemblyName>
+        <RootNamespace>MusicWaffle.OfficialPlugins.LyricsFinder</RootNamespace>
         <Product>MusicWaffle.OfficialPlugins.LyricsLoader</Product>
     </PropertyGroup>
 
