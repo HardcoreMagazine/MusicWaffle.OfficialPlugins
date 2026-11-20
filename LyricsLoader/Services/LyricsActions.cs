@@ -133,11 +133,6 @@ internal sealed class LyricsActions
         }
     }
     
-    public void Unmark(string location)
-    {
-        _marks.Unmark(location);
-    }
-    
     private async Task RunAsync(Func<Task> work)
     {
         if (Interlocked.CompareExchange(ref _busy, 1, 0) == 0)

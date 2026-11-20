@@ -5,7 +5,8 @@ namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 
 /// <summary>
 /// The tracks the user marked as having no lyrics (an instrumental, a track nobody wrote lyrics for): the automatic preview
-/// does not look for them. The marks are kept in a file of the data folder of the plugin, so they survive a restart
+/// does not look for them. The marks are kept in a file of the data folder of the plugin, so they survive a restart.
+/// A mark is true only while the track has no lyrics: "LyricsMarkCleaner" takes it away when the file gets some
 /// </summary>
 internal sealed class LyricsMarks
 {
@@ -28,6 +29,17 @@ internal sealed class LyricsMarks
         lock (_gate)
         {
             return _locations.Contains(location);
+        }
+    }
+    
+    /// <summary>
+    /// The marked tracks (a copy: the marks may change while the caller goes through it)
+    /// </summary>
+    public string[] GetLocations()
+    {
+        lock (_gate)
+        {
+            return [.. _locations];
         }
     }
     

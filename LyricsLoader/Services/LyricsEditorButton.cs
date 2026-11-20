@@ -7,14 +7,14 @@ namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 
 /// <summary>
 /// The buttons on the Lyrics tab of the track editor. "Find lyrics" fills the lyrics boxes of the editor and does not write
-/// the file: the user does it with Apply. It does nothing when the boxes have text. "Mark as having no lyrics" and
-/// "Remove the no-lyrics mark" set and take away the mark the automatic preview respects
+/// the file: the user does it with Apply. It does nothing when the boxes have text. "Mark as having no lyrics" sets the mark the
+/// automatic preview respects. Nothing takes the mark away by a click: it ends when lyrics are found for the track or get into
+/// its file (see "LyricsMarkCleaner"). So a track with the mark offers "Find lyrics" only
 /// </summary>
 internal sealed class LyricsEditorButton
 {
     private const string FindID = "lyrics.find";
     private const string MarkID = "lyrics.mark";
-    private const string UnmarkID = "lyrics.unmark";
     
     private readonly IPluginContext _context;
     private readonly PluginTexts _texts;
@@ -41,7 +41,6 @@ internal sealed class LyricsEditorButton
     {
         _context.Editor.RemoveAction(FindID);
         _context.Editor.RemoveAction(MarkID);
-        _context.Editor.RemoveAction(UnmarkID);
         
         _context.Editor.AddAction(EditorSlot.Lyrics, new EditorActionDescriptor
         {
@@ -56,17 +55,6 @@ internal sealed class LyricsEditorButton
             Text = _texts["Editor_MarkNoLyrics"],
             IsVisible = editor => !editor.Track.HasLyrics && !_marks.IsMarked(editor.Track.Location),
             Execute = editor => _actions.MarkAsync(editor.Track.Location)
-        });
-        _context.Editor.AddAction(EditorSlot.Lyrics, new EditorActionDescriptor
-        {
-            ID = UnmarkID,
-            Text = _texts["Editor_UnmarkNoLyrics"],
-            IsVisible = editor => _marks.IsMarked(editor.Track.Location),
-            Execute = editor =>
-            {
-                _marks.Unmark(editor.Track.Location);
-                return Task.CompletedTask;
-            }
         });
     }
     

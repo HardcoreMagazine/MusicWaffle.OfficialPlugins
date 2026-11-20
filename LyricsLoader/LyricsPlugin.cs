@@ -18,6 +18,7 @@ public sealed class LyricsPlugin : IPlugin
     private LyricsEditorButton? _editorButton;
     private LyricsPreview? _preview;
     private LyricsAutoPreview? _autoPreview;
+    private LyricsMarkCleaner? _markCleaner;
     
     public Task InitializeAsync(IPluginContext context, CancellationToken cancellationToken)
     {
@@ -51,6 +52,9 @@ public sealed class LyricsPlugin : IPlugin
         _autoPreview = new LyricsAutoPreview(context, _settings, finder, _preview, marks);
         _autoPreview.Start();
         
+        _markCleaner = new LyricsMarkCleaner(context, marks, _shutdown.Token);
+        _markCleaner.Start();
+        
         context.LanguageChanged += OnLanguageChanged;
         return Task.CompletedTask;
     }
@@ -62,6 +66,7 @@ public sealed class LyricsPlugin : IPlugin
             _context.LanguageChanged -= OnLanguageChanged;
         }
         
+        _markCleaner?.Stop();
         _autoPreview?.Stop();
         _preview?.Stop();
         _shutdown.Cancel();

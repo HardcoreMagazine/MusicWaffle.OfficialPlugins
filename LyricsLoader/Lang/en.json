@@ -10,7 +10,6 @@
   
   "Editor_FindLyrics": "Find lyrics",
   "Editor_MarkNoLyrics": "Mark as having no lyrics",
-  "Editor_UnmarkNoLyrics": "Remove the no-lyrics mark",
   
   "Settings_Title": "Lyrics",
   "Settings_AutoPreview": "Show lyrics of the playing track when it has none",
