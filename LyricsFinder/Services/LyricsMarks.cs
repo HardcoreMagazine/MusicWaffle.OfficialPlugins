@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// The tracks the user marked as having no lyrics (an instrumental, a track nobody wrote lyrics for): the automatic preview

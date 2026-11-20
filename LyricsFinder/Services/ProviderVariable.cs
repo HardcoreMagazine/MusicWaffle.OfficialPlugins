@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// A value for the web addresses of a source: a part of the track, changed by filters

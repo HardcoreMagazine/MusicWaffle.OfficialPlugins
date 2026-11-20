@@ -1,7 +1,7 @@
 ﻿using System.Text.RegularExpressions;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Picks tags of a page: the tag name (optional) and one attribute test (optional). "div", "[data-x]" (has the attribute),

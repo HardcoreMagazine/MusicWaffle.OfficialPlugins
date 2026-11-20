@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Text helpers for lyrics

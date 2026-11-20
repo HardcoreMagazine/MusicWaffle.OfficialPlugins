@@ -1,4 +1,4 @@
-﻿namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// How a result of a search is compared with the track. The paths lead to a text (or, with "*", to several: the artists of a song)

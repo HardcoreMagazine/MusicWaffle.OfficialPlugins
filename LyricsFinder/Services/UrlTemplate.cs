@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Web addresses with placeholders: "https://example.com/api?artist={artist}&amp;title={title}". "{name}" is replaced by the

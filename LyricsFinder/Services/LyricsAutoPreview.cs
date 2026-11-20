@@ -1,8 +1,8 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// When a track without lyrics starts to play, looks for them and shows them in the lyrics pane as a preview:

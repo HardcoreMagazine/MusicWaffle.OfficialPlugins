@@ -1,8 +1,8 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins.Models;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Writes found lyrics into a track file, as unsynchronized lyrics only. Lyrics that are in the file already are never

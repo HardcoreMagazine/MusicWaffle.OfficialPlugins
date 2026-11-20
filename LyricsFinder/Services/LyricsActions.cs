@@ -1,8 +1,8 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// What the items of the lyrics menus do: find lyrics and write them into the file, embed the preview into the file, ask the
@@ -133,6 +133,15 @@ internal sealed class LyricsActions
         }
     }
     
+    /// <summary>
+    /// True when the file of the track has lyrics, synced or not: the file decides (a preview is not in the file)
+    /// </summary>
+    public async Task<bool> HasLyricsAsync(string location)
+    {
+        var details = await _context.Tracks.ReadAsync(location, _shutdown).ConfigureAwait(false);
+        return details != null && (!string.IsNullOrWhiteSpace(details.UnsyncedLyrics) || !string.IsNullOrWhiteSpace(details.SyncedLyrics));
+    }
+    
     private async Task RunAsync(Func<Task> work)
     {
         if (Interlocked.CompareExchange(ref _busy, 1, 0) == 0)
@@ -162,9 +171,7 @@ internal sealed class LyricsActions
     /// </summary>
     private async Task DeleteLyricsAsync(string location)
     {
-        var details = await _context.Tracks.ReadAsync(location, _shutdown).ConfigureAwait(false);
-        var hasLyrics = details != null && (!string.IsNullOrWhiteSpace(details.UnsyncedLyrics) || !string.IsNullOrWhiteSpace(details.SyncedLyrics));
-        if (hasLyrics)
+        if (await HasLyricsAsync(location).ConfigureAwait(false))
         {
             await _writer.ClearAsync(location, _shutdown).ConfigureAwait(false);
         }

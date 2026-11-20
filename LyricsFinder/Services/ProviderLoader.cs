@@ -1,9 +1,9 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Reads the provider files ("*.json") of one or more folders. The name of the file is the ID of the source; when a later folder

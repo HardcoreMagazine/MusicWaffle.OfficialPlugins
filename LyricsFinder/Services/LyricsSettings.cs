@@ -1,7 +1,7 @@
 ﻿using MusicWaffle.Plugins.Models;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// The settings of the plugin and the page the application shows for them: the automatic preview and one switch for every source

@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// A value for the web addresses of a source: a part of the track, changed by filters

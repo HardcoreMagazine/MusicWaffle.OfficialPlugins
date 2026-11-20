@@ -1,8 +1,8 @@
 ﻿using System.Runtime.ExceptionServices;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Asks the sources that are switched on one after another, the first one that has lyrics wins. Remembers what it found

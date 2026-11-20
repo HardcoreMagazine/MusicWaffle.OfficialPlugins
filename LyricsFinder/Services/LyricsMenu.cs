@@ -1,7 +1,7 @@
 ﻿using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// The menu items of the plugin. In the right-click menu of the lyrics pane what is offered depends on the track:

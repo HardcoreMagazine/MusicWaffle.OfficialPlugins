@@ -1,8 +1,8 @@
 ﻿using System.Runtime.ExceptionServices;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// A source of lyrics described by a provider file: makes the values for the web addresses from the track, runs the searches

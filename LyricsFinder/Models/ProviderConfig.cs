@@ -1,7 +1,7 @@
 ﻿using System.Text.Json.Serialization;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// A source of lyrics as it is written in a provider file ("Providers/*.json"). The names in the file are not case sensitive,

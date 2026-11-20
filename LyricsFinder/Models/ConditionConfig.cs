@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// A condition a result of a search has to meet: the value at the path is (or is not) the given one

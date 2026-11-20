@@ -1,4 +1,4 @@
-﻿namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// What a run over the sources brought: the lyrics (if any) and how the sources answered

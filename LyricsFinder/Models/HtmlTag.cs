@@ -1,4 +1,4 @@
-﻿namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// A tag found in a page: &lt;div class="x"&gt; or &lt;/div&gt;

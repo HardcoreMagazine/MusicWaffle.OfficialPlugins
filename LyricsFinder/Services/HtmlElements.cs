@@ -1,7 +1,7 @@
 ﻿using System.Text;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Finds elements in a page without a library: reads the tags, follows the nesting, knows tags without an end (br, img)

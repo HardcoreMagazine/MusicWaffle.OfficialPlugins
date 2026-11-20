@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// A test a text has to pass to be lyrics, written in a provider file as a list: ["contains", "text"] (not case-sensitive),

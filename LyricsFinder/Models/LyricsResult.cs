@@ -1,4 +1,4 @@
-﻿namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// Lyrics a provider found. Only plain (unsynchronized) lyrics are kept: the timing of synced lyrics is often wrong, so the

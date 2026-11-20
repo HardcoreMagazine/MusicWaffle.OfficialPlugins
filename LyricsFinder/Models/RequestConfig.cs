@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// One web request of a source. For "json" the answer is a JSON document and paths ("a.b.0.c", "*" = every element

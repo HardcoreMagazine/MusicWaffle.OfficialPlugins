@@ -1,7 +1,7 @@
 ﻿using System.Text.RegularExpressions;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// One way to find the lyrics in a page: the elements a selector picks (without the parts that are cut out), or the

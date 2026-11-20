@@ -1,15 +1,16 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
-/// The buttons on the Lyrics tab of the track editor. "Find lyrics" fills the lyrics boxes of the editor and does not write
-/// the file: the user does it with Apply. It does nothing when the boxes have text. "Mark as having no lyrics" sets the mark the
-/// automatic preview respects. Nothing takes the mark away by a click: it ends when lyrics are found for the track or get into
-/// its file (see "LyricsMarkCleaner"). So a track with the mark offers "Find lyrics" only
+/// The controls on the Lyrics tab of the track editor. "Find lyrics" fills the lyrics boxes of the editor and does not write
+/// the file: the user does it with Apply. It is enabled for a track without lyrics, marked or not, and does nothing when the
+/// boxes have text. The checkbox "Mark as having no lyrics" sets the mark the automatic preview respects, when the editor applies
+/// the track (Apply, Previous, Next). The file decides: lyrics that are typed or found and not applied change nothing, and the
+/// mark ends when lyrics get into the file (see "LyricsMarkCleaner"). A track with lyrics has the checkbox unchecked and disabled
 /// </summary>
 internal sealed class LyricsEditorButton
 {
@@ -35,12 +36,12 @@ internal sealed class LyricsEditorButton
     }
     
     /// <summary>
-    /// Adds the buttons (again, when the language changed: the text of a button is fixed)
+    /// Adds the button and the checkbox (again, when the language changed: their text is fixed)
     /// </summary>
     public void Register()
     {
         _context.Editor.RemoveAction(FindID);
-        _context.Editor.RemoveAction(MarkID);
+        _context.Editor.RemoveToggle(MarkID);
         
         _context.Editor.AddAction(EditorSlot.Lyrics, new EditorActionDescriptor
         {
@@ -49,13 +50,42 @@ internal sealed class LyricsEditorButton
             IsEnabled = editor => !editor.Track.HasLyrics,
             Execute = FindAsync
         });
-        _context.Editor.AddAction(EditorSlot.Lyrics, new EditorActionDescriptor
+        _context.Editor.AddToggle(EditorSlot.Lyrics, new EditorToggleDescriptor
         {
             ID = MarkID,
             Text = _texts["Editor_MarkNoLyrics"],
-            IsVisible = editor => !editor.Track.HasLyrics && !_marks.IsMarked(editor.Track.Location),
-            Execute = editor => _actions.MarkAsync(editor.Track.Location)
+            GetValue = editor => !editor.Track.HasLyrics && _marks.IsMarked(editor.Track.Location),
+            IsEnabled = editor => !editor.Track.HasLyrics,
+            Apply = ApplyMarkAsync
         });
+    }
+    
+    /// <summary>
+    /// The user applied the track with the checkbox changed: checked marks it, unchecked takes the mark away. Lyrics in the file
+    /// win: the track is not marked (a mark it has is dropped). Called after the track was written, so the file is read as it is now
+    /// </summary>
+    private async Task ApplyMarkAsync(EditorContext editor, bool marked)
+    {
+        var location = editor.Track.Location;
+        try
+        {
+            if (marked && !await _actions.HasLyricsAsync(location).ConfigureAwait(false))
+            {
+                await _actions.MarkAsync(location).ConfigureAwait(false);
+            }
+            else
+            {
+                _marks.Unmark(location);
+            }
+        }
+        catch (OperationCanceledException) when (_shutdown.IsCancellationRequested)
+        {
+            // the plugin is stopping
+        }
+        catch (Exception ex)
+        {
+            _context.Log.Error("The no-lyrics mark was not changed", ex);
+        }
     }
     
     private async Task FindAsync(EditorContext editor)
@@ -73,7 +103,6 @@ internal sealed class LyricsEditorButton
                     if (result != null)
                     {
                         await FillAsync(editor.Session, result).ConfigureAwait(false);
-                        _marks.Unmark(editor.Track.Location);
                     }
                 }
             }

@@ -1,6 +1,6 @@
 ﻿using MusicWaffle.Plugins.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
 /// <summary>
 /// What a provider needs to find the lyrics of one track

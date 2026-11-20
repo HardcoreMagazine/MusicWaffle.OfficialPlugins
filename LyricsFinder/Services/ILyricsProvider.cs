@@ -1,6 +1,6 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// A place the lyrics come from. The sources of the plugin are files ("Providers/*.json", see "ProviderLoader"); a source that

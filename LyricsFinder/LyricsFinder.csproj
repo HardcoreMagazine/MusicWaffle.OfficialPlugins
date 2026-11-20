@@ -6,7 +6,7 @@
         <Nullable>enable</Nullable>
         <AssemblyName>MusicWaffle.OfficialPlugins.LyricsFinder</AssemblyName>
         <RootNamespace>MusicWaffle.OfficialPlugins.LyricsFinder</RootNamespace>
-        <Product>MusicWaffle.OfficialPlugins.LyricsLoader</Product>
+        <Product>MusicWaffle.OfficialPlugins.LyricsFinder</Product>
     </PropertyGroup>
 
     <ItemGroup>

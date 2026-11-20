@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
-using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Chooses the result of a JSON search that fits the track: takes the list of results ("candidates"), the data of the

@@ -1,8 +1,8 @@
-﻿using MusicWaffle.OfficialPlugins.LyricsLoader.Models;
+﻿using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// The lyrics the plugin shows in the lyrics pane of the playing track without writing them into the file. Knows what is

@@ -1,6 +1,6 @@
 ﻿using MusicWaffle.Plugins;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// The few messages and questions the user gets while he works with the lyrics. A failure (no network, a server that

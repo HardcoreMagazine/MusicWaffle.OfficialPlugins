@@ -1,7 +1,7 @@
 ﻿using MusicWaffle.Plugins;
 using MusicWaffle.Plugins.Models;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// Keeps the "no lyrics" marks true: a mark ends when the file of the track has lyrics (the user wrote them by hand in the

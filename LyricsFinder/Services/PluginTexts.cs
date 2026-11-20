@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using MusicWaffle.Plugins.Services;
 
-namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
+namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
 /// The texts of the plugin: flat JSON files "Lang/&lt;code&gt;.json" ("en.json", "de.json", "de-DE.json") next to the plugin.
