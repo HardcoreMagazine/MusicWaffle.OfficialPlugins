@@ -151,7 +151,7 @@ internal sealed class LyricsPreview
         }
         catch (Exception ex)
         {
-            _context.Log.Info($"Could not check the lyrics preview of '{location}': {ex.Message}");
+            _context.Log.Error($"Could not check the lyrics preview of '{location}'", ex);
         }
     }
     

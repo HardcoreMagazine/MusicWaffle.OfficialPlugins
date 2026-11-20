@@ -79,10 +79,10 @@ internal sealed class LyricsAutoPreview
         {
             // another track started, or the plugin is stopping
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            // a track without a preview is nothing to bother the user with: no network is a normal thing
-            _context.Log.Info($"No lyrics preview for '{location}': {ex.Message}");
+            // a track without a preview is nothing to bother the user with: no network is a normal thing (a source that failed
+            // is already in the log)
         }
     }
     

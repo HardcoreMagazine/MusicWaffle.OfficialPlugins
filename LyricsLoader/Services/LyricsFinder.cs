@@ -8,7 +8,7 @@ namespace MusicWaffle.OfficialPlugins.LyricsLoader.Services;
 /// Asks the sources that are switched on one after another, the first one that has lyrics wins. Remembers what it found
 /// (and, for the automatic preview, what it did not find), so the same track is not asked for again and again.
 /// "FindNextAsync" goes on with the sources after the one that gave the lyrics the user already has (round and round), at most two
-/// per call: when the second has nothing new either it stops, the next call continues after them
+/// per call: when the second has no lyrics either it stops, the next call continues after them
 /// </summary>
 internal sealed class LyricsFinder
 {
@@ -86,10 +86,10 @@ internal sealed class LyricsFinder
     }
     
     /// <summary>
-    /// The lyrics of the next source after the one that gave "current" (or after the ones the last call stopped at) that have a text
-    /// other than "current". The sources go round: after the last one comes the first. One source is asked; when it has nothing new
-    /// (no lyrics, the same text, a failure: it is logged) the next one is asked; when that has nothing new either the call ends with
-    /// null and the next call goes on after the two. A failing source never throws
+    /// The lyrics of the next source after the one that gave "current" (or after the ones the last call stopped at). The sources go
+    /// round: after the last one comes the first. One source is asked; when it has no lyrics (or fails: it is logged) the next one is
+    /// asked; when that has none either the call ends with null and the next call goes on after the two. A source whose text is the
+    /// same as "current" still counts: the user sees which sources have the lyrics. A failing source never throws
     /// </summary>
     public async Task<LyricsResult?> FindNextAsync(LyricsQuery query, LyricsResult current, CancellationToken cancellationToken)
     {
@@ -130,7 +130,7 @@ internal sealed class LyricsFinder
             if (i != currentIndex && _settings.IsEnabled(provider))
             {
                 asked++;
-                result = await AskNextAsync(provider, query, current, cancellationToken).ConfigureAwait(false);
+                result = await AskNextAsync(provider, query, cancellationToken).ConfigureAwait(false);
                 index = result == null ? -1 : i;
             }
         }
@@ -187,7 +187,11 @@ internal sealed class LyricsFinder
                 {
                     var found = await provider.FindAsync(query, cancellationToken).ConfigureAwait(false);
                     answered = true;
-                    if (found != null)
+                    if (found == null)
+                    {
+                        LogMiss(provider, query);
+                    }
+                    else
                     {
                         result = found;
                         index = i;
@@ -211,27 +215,19 @@ internal sealed class LyricsFinder
     }
     
     /// <summary>
-    /// Asks one source for the "next" lyrics: null (and a line in the log) when it has none, has the same text as "current" or fails
+    /// Asks one source for the "next" lyrics: null (and a line in the log) when it has none or fails
     /// </summary>
-    private async Task<LyricsResult?> AskNextAsync(ILyricsProvider provider, LyricsQuery query, LyricsResult current, 
-        CancellationToken cancellationToken)
+    private async Task<LyricsResult?> AskNextAsync(ILyricsProvider provider, LyricsQuery query, CancellationToken cancellationToken)
     {
         try
         {
             var found = await provider.FindAsync(query, cancellationToken).ConfigureAwait(false);
-            if (found == null)
+            if (found != null)
             {
-                _log.Info($"Lyrics source '{provider.Name}' has no lyrics for the track");
+                return found;
             }
-            else
-            {
-                if (!IsSame(found, current))
-                {
-                    return found;
-                }
-                
-                _log.Info($"Lyrics source '{provider.Name}' has the same lyrics as the ones shown");
-            }
+            
+            LogMiss(provider, query);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -239,6 +235,11 @@ internal sealed class LyricsFinder
         }
         
         return null;
+    }
+    
+    private void LogMiss(ILyricsProvider provider, LyricsQuery query)
+    {
+        _log.Info($"Lyrics source '{provider.Name}' has no lyrics for '{query.Artist} - {query.Title}'");
     }
     
     private int IndexOfSource(string name)
@@ -264,10 +265,5 @@ internal sealed class LyricsFinder
             _found.Clear();
         }
         _found[key] = (result, index);
-    }
-    
-    private static bool IsSame(LyricsResult result, LyricsResult? other)
-    {
-        return other != null && LyricsText.Normalize(result.Plain) == LyricsText.Normalize(other.Plain);
     }
 }

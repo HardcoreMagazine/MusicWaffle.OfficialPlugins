@@ -96,7 +96,6 @@ internal sealed class LyricsEditorButton
             catch (InvalidOperationException)
             {
                 // the editor moved to another track while the lyrics were coming: they are not for that track
-                _context.Log.Info("The editor moved on, the found lyrics were dropped");
             }
             catch (Exception ex)
             {
