@@ -36,16 +36,28 @@ internal sealed class LyricsActions
     /// </summary>
     public Task FindAsync(TrackInfo track)
     {
+        return RunAsync(() => FindAndWriteAsync(track));
+    }
+    
+    /// <summary>
+    /// The same for every track that has no lyrics and is not marked as having none, one after another. A track that fails is logged:
+    /// the others go on
+    /// </summary>
+    public Task FindManyAsync(IReadOnlyList<TrackInfo> tracks)
+    {
         return RunAsync(async () =>
         {
-            var query = LyricsQuery.From(track);
-            if (query != null)
+            foreach (var track in tracks.Where(x => !x.HasLyrics && !_marks.IsMarked(x.Location)))
             {
-                var result = await _finder.FindAsync(query, false, _shutdown).ConfigureAwait(false);
-                if (result != null && await _writer.WriteAsync(track.Location, result, _shutdown).ConfigureAwait(false))
+                _shutdown.ThrowIfCancellationRequested();
+                try
                 {
-                    _marks.Unmark(track.Location);
-                    _preview.Clear(track.Location);
+                    await FindAndWriteAsync(track).ConfigureAwait(false);
+                }
+                catch (Exception ex) when (!_shutdown.IsCancellationRequested)
+                {
+                    // a timeout of one source is not the end of the others
+                    _context.Log.Error($"Lyrics action failed for '{track.Location}'", ex);
                 }
             }
         });
@@ -140,6 +152,20 @@ internal sealed class LyricsActions
     {
         var details = await _context.Tracks.ReadAsync(location, _shutdown).ConfigureAwait(false);
         return details != null && (!string.IsNullOrWhiteSpace(details.UnsyncedLyrics) || !string.IsNullOrWhiteSpace(details.SyncedLyrics));
+    }
+    
+    private async Task FindAndWriteAsync(TrackInfo track)
+    {
+        var query = LyricsQuery.From(track);
+        if (query != null)
+        {
+            var result = await _finder.FindAsync(query, false, _shutdown).ConfigureAwait(false);
+            if (result != null && await _writer.WriteAsync(track.Location, result, _shutdown).ConfigureAwait(false))
+            {
+                _marks.Unmark(track.Location);
+                _preview.Clear(track.Location);
+            }
+        }
     }
     
     private async Task RunAsync(Func<Task> work)

@@ -7,7 +7,8 @@ namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 /// The menu items of the plugin. In the right-click menu of the lyrics pane what is offered depends on the track:
 /// lyrics in the file or the track marked as having none: "Delete lyrics and retry search"; no lyrics and no preview: "Find lyrics"
 /// and "Mark as having no lyrics"; no lyrics and a preview shown: "Embed into file", "Next provider", "Mark as having no lyrics".
-/// "Lyrics" in the Auto-tag submenu of a track finds lyrics for a track that has none
+/// "Lyrics" in the Auto-tag submenu of a track finds lyrics for a track that has none; with several tracks selected it goes through
+/// the ones that have none and are not marked as having none
 /// </summary>
 internal sealed class LyricsMenu
 {
@@ -49,11 +50,13 @@ internal sealed class LyricsMenu
         _context.Menu.Add(MenuSlot.Lyrics, CreateItem("lyrics.retry", "Menu_DeleteAndRetry",
             CanRetry, menu => _actions.DeleteAndRetryAsync(menu.Tracks[0])));
         
+        // the only item that works with a selection of tracks
         _context.Menu.Add(MenuSlot.TrackAutoTag, CreateItem("lyrics.autotag", "Menu_AutoTagLyrics",
-            menu => menu.Tracks.Count == 1 && !menu.Tracks[0].HasLyrics, menu => _actions.FindAsync(menu.Tracks[0])));
+            CanAutoTag, AutoTagAsync, true));
     }
     
-    private MenuItemDescriptor CreateItem(string id, string textKey, Func<MenuContext, bool> isVisible, Func<MenuContext, Task> execute)
+    private MenuItemDescriptor CreateItem(string id, string textKey, Func<MenuContext, bool> isVisible, 
+        Func<MenuContext, Task> execute, bool allowMultiple = false)
     {
         return new MenuItemDescriptor
         {
@@ -61,7 +64,8 @@ internal sealed class LyricsMenu
             Text = _texts[textKey],
             GetText = _ => _texts[textKey],
             IsVisible = isVisible,
-            Execute = execute
+            Execute = execute,
+            AllowMultiple = allowMultiple
         };
     }
     
@@ -99,5 +103,25 @@ internal sealed class LyricsMenu
     private bool CanRetry(MenuContext menu)
     {
         return menu.Tracks.Count == 1 && (menu.Tracks[0].HasLyrics || _marks.IsMarked(menu.Tracks[0].Location));
+    }
+    
+    /// <summary>
+    /// One track: its file has no lyrics. Several tracks: at least one of them has none and is not marked as having none
+    /// </summary>
+    private bool CanAutoTag(MenuContext menu)
+    {
+        return menu.Tracks.Count switch
+        {
+            0 => false,
+            1 => !menu.Tracks[0].HasLyrics,
+            _ => menu.Tracks.Any(x => !x.HasLyrics && !_marks.IsMarked(x.Location))
+        };
+    }
+    
+    private Task AutoTagAsync(MenuContext menu)
+    {
+        return menu.Tracks.Count == 1
+            ? _actions.FindAsync(menu.Tracks[0])
+            : _actions.FindManyAsync(menu.Tracks);
     }
 }

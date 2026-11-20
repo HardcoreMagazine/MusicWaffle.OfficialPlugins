@@ -36,7 +36,7 @@ public sealed class LyricsPlugin : IPlugin
         _settings = new LyricsSettings(context.Settings, _texts, providers, userProviders);
         _settings.ShowPage();
         
-        var finder = new LyricsFinder.Services.LyricsFinder(providers, _settings, context.Log);
+        var finder = new Services.LyricsFinder(providers, _settings, context.Log);
         var writer = new LyricsWriter(context.Tracks);
         var marks = new LyricsMarks(context.DataFolder, context.Log);
         
