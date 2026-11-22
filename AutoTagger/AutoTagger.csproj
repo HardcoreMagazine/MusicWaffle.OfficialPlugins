@@ -6,13 +6,18 @@
         <Nullable>enable</Nullable>
         <AssemblyName>MusicWaffle.OfficialPlugins.AutoTagger</AssemblyName>
         <RootNamespace>MusicWaffle.OfficialPlugins.AutoTagger</RootNamespace>
+        <Product>MusicWaffle.OfficialPlugins.AutoTagger</Product>
         <IsPackable>false</IsPackable>
     </PropertyGroup>
 
     <ItemGroup>
       <Reference Include="MusicWaffle.Plugins">
         <HintPath>..\lib\MusicWaffle.Plugins.dll</HintPath>
+        <Private>false</Private>
       </Reference>
+      <Content Include="plugin.json;Lang\*.json;Providers\*.json"
+               CopyToOutputDirectory="PreserveNewest"
+               CopyToPublishDirectory="PreserveNewest"/>
     </ItemGroup>
 
 </Project>
