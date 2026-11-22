@@ -3,7 +3,7 @@
   "name": "LyricsFinder",
   "version": "1.0.0",
   "author": "MusicWaffle",
-  "description": "Finds lyrics for tracks that have none: open APIs (LRCLIB, NetEase, lyrics.ovh). Sources are JSON files you can add or change",
+  "description": "Finds lyrics for tracks that have none: open APIs (LRCLIB, NetEase, lyrics.ovh). Sources are JSON files you can add or change.",
   "apiVersion": 1,
   "entry": "MusicWaffle.OfficialPlugins.LyricsFinder.dll",
   "permissions": ["network", "playback.read", "tracks.read", "tracks.write"]

@@ -3,7 +3,7 @@
   "name": "AutoTagger",
   "version": "1.0.0",
   "author": "MusicWaffle",
-  "description": "Fills the tags of tracks from the file name (templates like %artist% - %title%, you can add your own) and, if you allow it, the rest from the web (MusicBrainz). Sources are JSON files you can add or change",
+  "description": "Fills the tags of tracks from the file name (templates like %artist% - %title%, you can add your own) and, if you allow it, the rest from the web (MusicBrainz). Sources are JSON files you can add or change.",
   "apiVersion": 1,
   "entry": "MusicWaffle.OfficialPlugins.AutoTagger.dll",
   "permissions": ["network", "tracks.write"]
