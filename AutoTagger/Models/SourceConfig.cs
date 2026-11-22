@@ -27,6 +27,12 @@ internal sealed class SourceConfig
     public bool Enabled { get; init; } = true;
     
     /// <summary>
+    /// Milliseconds to leave between two requests to the source, whoever asks (0: no pause). A source that limits the requests
+    /// (MusicBrainz: about one per second) answers with 503 when it is asked faster
+    /// </summary>
+    public int RequestInterval { get; init; } = 0;
+    
+    /// <summary>
     /// Sent with every request of the source ("User-Agent" replaces the default one)
     /// </summary>
     public Dictionary<string, string> Headers { get; init; } = [];

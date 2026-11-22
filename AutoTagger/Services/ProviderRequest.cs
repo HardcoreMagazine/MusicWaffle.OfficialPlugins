@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.Globalization;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using MusicWaffle.OfficialPlugins.AutoTagger.Models;
 using MusicWaffle.Plugins.Models;
@@ -14,15 +15,20 @@ namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
 internal sealed partial class ProviderRequest
 {
     private const string FieldSeparator = ", ";
+    private const int MaxAttempts = 3;
+    private static readonly TimeSpan DefaultRetryDelay = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan MaxRetryDelay = TimeSpan.FromSeconds(10);
     
     private readonly RequestConfig _config;
+    private readonly RequestPacer _pacer;
     private readonly ResultChooser _chooser;
     private readonly VariantChooser? _variants;
     private readonly IReadOnlyDictionary<string, IReadOnlyList<TextFilter>> _filters;
     
     /// <param name="knownNames">The variables the web address may use</param>
+    /// <param name="pacer">Shared by the requests of one source: keeps them apart</param>
     /// <exception cref="InvalidDataException">The configuration is wrong</exception>
-    public ProviderRequest(RequestConfig config, IReadOnlySet<string> knownNames)
+    public ProviderRequest(RequestConfig config, IReadOnlySet<string> knownNames, RequestPacer pacer)
     {
         if (string.IsNullOrWhiteSpace(config.Url))
         {
@@ -47,6 +53,7 @@ internal sealed partial class ProviderRequest
         ValidateNames(config.Filters.Keys, "filters");
         
         _config = config;
+        _pacer = pacer;
         _chooser = new ResultChooser(config);
         _variants = config.Variants == null ? null : new VariantChooser(config.Variants);
         _filters = config.Filters.ToDictionary(x => x.Key, x => TextFilter.ParseAll(x.Value), StringComparer.OrdinalIgnoreCase);
@@ -106,7 +113,8 @@ internal sealed partial class ProviderRequest
     }
     
     /// <summary>
-    /// Null for "not found" (404 or 410), throws for any other answer that is not a success
+    /// Null for "not found" (404 or 410). 429 and 503 mean "not now", not "never": the request is sent again after a pause
+    /// (twice at most, and only when the server does not ask for too long a wait). Throws for any other answer that is not a success
     /// </summary>
     private async Task<HTTPResponse?> GetAsync(IPluginHTTP http, IReadOnlyDictionary<string, string> headers, 
         IReadOnlyDictionary<string, string> values, CancellationToken cancellationToken)
@@ -118,18 +126,52 @@ internal sealed partial class ProviderRequest
             merged[pair.Key] = pair.Value;
         }
         
-        var response = await http.GetAsync(url, merged, cancellationToken).ConfigureAwait(false);
-        if (response.StatusCode is 404 or 410)
+        var attempt = 0;
+        while (true)
         {
-            return null;
+            attempt++;
+            await _pacer.WaitAsync(cancellationToken).ConfigureAwait(false);
+            var response = await http.GetAsync(url, merged, cancellationToken).ConfigureAwait(false);
+            if (response.StatusCode is 404 or 410)
+            {
+                return null;
+            }
+            if (response.IsSuccess)
+            {
+                return response;
+            }
+            
+            TimeSpan? delay = null;
+            if (response.StatusCode is 429 or 503 && attempt < MaxAttempts)
+            {
+                delay = GetRetryDelay(response);
+            }
+            
+            if (delay == null)
+            {
+                var tries = attempt > 1 ? $" (tried {attempt} times)" : string.Empty;
+                throw new HttpRequestException($"{url} answered {response.StatusCode}{tries}{DescribeRefusal(response)}.",
+                    null, (System.Net.HttpStatusCode)response.StatusCode);
+            }
+            
+            await Task.Delay(delay.Value, cancellationToken).ConfigureAwait(false);
         }
-        if (!response.IsSuccess)
+    }
+    
+    /// <summary>
+    /// The pause the server asks for ("Retry-After" in seconds, a date is not used), 2 seconds when it does not say.
+    /// Null when it asks for more than a run can wait
+    /// </summary>
+    private static TimeSpan? GetRetryDelay(HTTPResponse response)
+    {
+        var delay = DefaultRetryDelay;
+        var header = response.Headers.FirstOrDefault(x => x.Key.Equals("retry-after", StringComparison.OrdinalIgnoreCase));
+        if (header.Key != null && double.TryParse(header.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var seconds) && seconds >= 0d)
         {
-            throw new HttpRequestException($"{url} answered {response.StatusCode}{DescribeRefusal(response)}.",
-                null, (System.Net.HttpStatusCode)response.StatusCode);
+            delay = TimeSpan.FromSeconds(seconds);
         }
         
-        return response;
+        return delay <= MaxRetryDelay ? delay : null;
     }
     
     /// <summary>

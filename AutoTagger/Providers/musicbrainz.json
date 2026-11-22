@@ -2,6 +2,7 @@
     "name": "MusicBrainz",
     "description": "Open music encyclopedia. Searches recordings by title and artist, takes the one of about the same length, the album from the release that looks like the album of the track (else the oldest official album).",
     "quality": 90,
+    "requestInterval": 1100,
     "headers": { "User-Agent": "MusicWaffle-AutoTagger/1.0.0" },
     "variables": {
         "title": { "type": "title", "filters": [ "strip brackets", ["replace", "\"", ""], ["replace", "\\", ""] ] },

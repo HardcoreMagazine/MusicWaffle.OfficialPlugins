@@ -33,6 +33,8 @@ The plugin asks for two permissions:
 2. Right-click, then **Auto-tag > Tags from file name**.
 3. A small message tells you what happened.
 
+With the web option on, expect about one second per track: MusicBrainz allows about one request per second, and AutoTagger keeps to that. 100 tracks take about two minutes. The message appears at the end.
+
 The menu item is shown only when the name of at least one selected file fits a template (see below).
 
 ### The message at the end
@@ -42,7 +44,7 @@ The menu item is shown only when the name of at least one selected file fits a t
 | Tracks updated: 3 / 5 | 3 files were written, out of 5 selected. A file that already had the tags is not written and not counted |
 | File name fits no template | The name of these files could not be read. They were left alone |
 | Not found on the web | The web had nothing that looks like the track. The tags from the file name were still written. The log names the file |
-| Web source did not answer | No network, or the web source refused. The tags from the file name were still written |
+| Web source did not answer | No network, or the web source refused or was too busy. The tags from the file name were still written |
 | Tags not written | The file could not be written (read-only, in use, gone). The log has the reason |
 
 The first line is always shown. The others are shown only when their number is not zero.
@@ -155,7 +157,7 @@ Built-in source: [MusicBrainz](https://musicbrainz.org), an open music encyclope
 |---|---|
 | No **Tags from file name** item in the menu | None of the selected file names fits a template, or the plugin is not ticked in Settings > Plugins |
 | "Not found on the web" for a track you know exists | The log has a line "No web source has tags for" with the file. The name or the tags may be spelled differently. Fix the spelling or add a template that reads the name better |
-| "Web source did not answer" | No network, or the service is down. Try again later |
+| "Web source did not answer" | No network, or the service is down or too busy. A "busy" answer (503 or 429) is tried again twice, after a short pause. Try again later |
 | "Tags not written" | The file may be read-only or in use by another program |
 
 For anything else, see how to report a problem in the MusicWaffle repository. 
@@ -169,7 +171,8 @@ Plugin errors are in the same logs. Say that the problem is with AutoTagger.
 2. For every track, `NameParser` reads `Path.GetFileNameWithoutExtension(track.Location)`: the user's templates first, then the built-in ones. 
    No match: the track is counted as "no template" and nothing else happens to it.
 3. With the web option on, `TagQuery.From` builds the query (null without a title or an artist) 
-   and `TagFinder` asks the enabled sources in order of `quality`. The first source that has tags for the track wins. 
+   and `TagFinder` asks the enabled sources in order of `quality`. The requests to one source are kept `requestInterval` apart, 
+   and a 429 or 503 answer is tried again (see below). The first source that has tags for the track wins. 
    If none has, the track is counted as "not found on the web" and a line goes to the log.
 4. `TagValues.Merge`: the name wins, the web fills the rest.
 5. `TagWriter` writes only the tags that differ from what the file has. 
@@ -221,6 +224,7 @@ Source:
 | `description` | Shown under the name (optional) |
 | `quality` | Sources with a higher number are asked first. Default 50 |
 | `enabled` | `false`: off until the user switches it on. Default `true` |
+| `requestInterval` | Milliseconds to leave between two requests to this source, for all tracks and all runs. 0: no pause. Default 0. Set it when the source limits the requests: MusicBrainz asks for about one per second, so `musicbrainz.json` has 1100 |
 | `headers` | Sent with every request. `User-Agent` replaces the default |
 | `variables` | Values for the web addresses, see below |
 | `requests` | The requests, tried in order. The first one that gives tags wins |
@@ -255,6 +259,11 @@ Request:
 | `variants` | For a song on several releases: `path`, `album`, `require`, `prefer`, `oldest`, `fields`. See `Providers/musicbrainz.json` |
 
 Paths look like `a.b.0.c`: names and list places, joined with dots. `*` stands for every element of a list.
+
+An answer of 429 or 503 means "not now": the request is sent again after a pause, twice at most. 
+The pause is the `Retry-After` of the answer (seconds; a date is not used) or 2 seconds when there is none. 
+A source that asks for more than 10 seconds is not waited for: the request fails at once. 
+Any other answer that is not a success (and not 404 or 410, which mean "not found") fails without another try.
 
 ### Add a source
 
