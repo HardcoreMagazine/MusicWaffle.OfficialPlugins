@@ -15,12 +15,12 @@ It never touches cover art or lyrics.
 1. Close MusicWaffle.
 2. Copy the `AutoTagger` folder (the one with `plugin.json` inside) into the plugins folder:
 
-   | System | Plugins folder |
-   |---|---|
-   | Linux | `~/.config/MusicWaffle/Plugins` |
-   | Windows | `%appdata%\MusicWaffle\Plugins` |
+| System | Plugins folder |
+|---|---|
+| Linux | `~/.config/MusicWaffle/Plugins` |
+| Windows | `%appdata%\MusicWaffle\Plugins` |
 
-3. Start MusicWaffle, open **Settings > Plugins**, read the permissions and tick **AutoTagger**. Plugins are off by default.
+3. Start MusicWaffle, open **Settings > Plugins**, and tick **AutoTagger**. Plugins are off by default.
 
 The plugin asks for two permissions:
 

@@ -1,0 +1,10 @@
+{
+  "id": "coverartfinder",
+  "name": "CoverArtFinder",
+  "version": "1.0.0",
+  "author": "MusicWaffle",
+  "description": "Finds the front cover of your tracks on the web for the tracks you select and for the track in the editor. Sources are JSON files you can add or change",
+  "apiVersion": 1,
+  "entry": "MusicWaffle.OfficialPlugins.CoverArtFinder.dll",
+  "permissions": ["network", "tracks.read", "tracks.write"]
+}

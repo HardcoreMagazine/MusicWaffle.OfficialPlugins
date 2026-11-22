@@ -16,12 +16,12 @@ and shows them in the lyrics pane. You decide whether they go into the file.
 1. Close MusicWaffle.
 2. Copy the `LyricsFinder` folder (the one with `plugin.json` inside) into the plugins folder:
 
-   | System | Plugins folder |
-   |---|---|
-   | Linux | `~/.config/MusicWaffle/Plugins` |
-   | Windows | `%appdata%\MusicWaffle\Plugins` |
+| System | Plugins folder |
+|---|---|
+| Linux | `~/.config/MusicWaffle/Plugins` |
+| Windows | `%appdata%\MusicWaffle\Plugins` |
 
-3. Start MusicWaffle, open **Settings > Plugins**, read the permissions and tick **LyricsFinder**. Plugins are off by default.
+3. Start MusicWaffle, open **Settings > Plugins**, and tick **LyricsFinder**. Plugins are off by default.
 
 The plugin asks for four permissions:
 
@@ -34,7 +34,7 @@ The plugin asks for four permissions:
 
 There are four ways to get lyrics. 
 None of them shows a window: when nothing is found, or the search fails, nothing happens on screen. 
-The reason is in the log.
+The reason is in the application log file.
 
 ### 1. The automatic preview
 

@@ -14,7 +14,10 @@ internal sealed class TagSettings
     
     public bool Web
     {
-        get { return _settings.Get(WebKey, true); }
+        get
+        {
+            return _settings.Get(WebKey, true);
+        }
     }
     
     private const string TemplateKeyPrefix = "template.";

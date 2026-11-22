@@ -1,0 +1,54 @@
+{
+    "name": "Cover Art Archive",
+    "description": "Covers uploaded by the MusicBrainz community. Finds the album by artist and album title (else the track by artist and title) on MusicBrainz, then takes the front cover from coverartarchive.org.",
+    "quality": 90,
+    "requestInterval": 1100,
+    "headers": { "User-Agent": "MusicWaffle-CoverArtFinder/1.0.0" },
+    "sizes": { "small": "500", "large": "1200" },
+    "variables": {
+        "album": { "type": "album", "filters": [ "strip brackets", ["replace", "\"", ""], ["replace", "\\", ""] ] },
+        "albumartist": { "type": "albumartist", "filters": [ ["before", " feat.", " ft.", " featuring "], ["replace", "\"", ""], ["replace", "\\", ""] ] },
+        "title": { "type": "title", "filters": [ "strip brackets", ["replace", "\"", ""], ["replace", "\\", ""] ] },
+        "artist": { "type": "artist", "filters": [ ["before", " feat.", " ft.", " featuring "], ["replace", "\"", ""], ["replace", "\\", ""] ] }
+    },
+    "requests": [
+        {
+            "url": "https://musicbrainz.org/ws/2/release-group?query=releasegroup%3A%22{album}%22%20AND%20artist%3A%22{albumartist}%22&fmt=json&limit=10",
+            "needs": [ "album", "albumartist" ],
+            "candidates": "release-groups",
+            "match": { "album": "title", "artist": "artist-credit.*.name" },
+            "fields": { "id": "id" },
+            "label": "title",
+            "images": [
+                "https://coverartarchive.org/release-group/{id}/front-{size}",
+                "https://coverartarchive.org/release-group/{id}/front-500",
+                "https://coverartarchive.org/release-group/{id}/front-250"
+            ]
+        },
+        {
+            "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22{title}%22%20AND%20artist%3A%22{artist}%22&fmt=json&limit=10",
+            "needs": [ "title", "artist" ],
+            "candidates": "recordings",
+            "match": { "title": "title", "artist": "artist-credit.*.name", "duration": "length", "durationDivisor": 1000, "durationTolerance": 10 },
+            "skip": "video",
+            "label": "title",
+            "variants": {
+                "path": "releases",
+                "album": "title",
+                "prefer": [
+                    { "path": "status", "is": "Official" },
+                    { "path": "release-group.primary-type", "is": "Album" },
+                    { "path": "release-group.secondary-types.0", "isNot": "Compilation" },
+                    { "path": "release-group.secondary-types.0", "isNot": "Live" }
+                ],
+                "oldest": "date",
+                "fields": { "id": "id" }
+            },
+            "images": [
+                "https://coverartarchive.org/release/{id}/front-{size}",
+                "https://coverartarchive.org/release/{id}/front-500",
+                "https://coverartarchive.org/release/{id}/front-250"
+            ]
+        }
+    ]
+}

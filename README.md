@@ -6,6 +6,7 @@ The official plugins for [MusicWaffle](https://github.com/HardcoreMagazine/Music
 |---|---|---|
 | [AutoTagger](AutoTagger/README.md) | Fills in the tags of your tracks from their file names and, if you allow it, from the web (MusicBrainz) | `network`: go online<br>`tracks.write`: change the tags, lyrics and pictures of your files |
 | [LyricsFinder](LyricsFinder/README.md) | Finds lyrics for tracks that have none (LRCLIB, NetEase Cloud Music, lyrics.ovh) | `network`: go online<br>`tracks.read`: read the tags and lyrics of your files<br>`tracks.write`: change the tags, lyrics and pictures of your files<br>`playback.read`: see which track is playing |
+| [CoverArtFinder](CoverArtFinder/README.md) | Finds the front cover of your tracks (Cover Art Archive) | `network`: go online<br>`tracks.read`: read the tags, lyrics and pictures of your files<br>`tracks.write`: change the tags, lyrics and pictures of your files |
 
 ## For users
 
@@ -37,6 +38,7 @@ MusicWaffle looks for plugins when it starts, so a plugin you add, remove or cha
 |---|---|---|---|
 | AutoTagger | Only when "Look up the other tags on the web" is on (it is on by default) | Artist and title of the track | musicbrainz.org |
 | LyricsFinder | When you ask for lyrics, and by itself for the track that is playing when the automatic preview is on (it is on by default) | Artist and title of the track. LRCLIB may also get the album and the length | lrclib.net, music.163.com, api.lyrics.ovh |
+| CoverArtFinder | When you ask for covers (the Auto-tag menu or the button in the track editor) | Album artist and album of the track. Artist and title too when the track has no album or the album gives nothing | musicbrainz.org, coverartarchive.org (the pictures come from archive.org) |
 
 No account and no key are needed. 
 Nothing is sent to the authors of MusicWaffle. 
@@ -49,7 +51,7 @@ Details are in the README of each plugin.
 - To remove it, close MusicWaffle and delete its folder from the plugins folder.
 - What a plugin keeps (its settings, your own sources, the "no lyrics" marks) is in its data 
   folder: `~/.config/MusicWaffle/PluginData/<id>` on Linux, `%appdata%\MusicWaffle\PluginData\<id>` on Windows. 
-  The `id` is `autotagger` or `lyricsfinder`. Delete that folder as well if you want nothing left.
+  The `id` is `autotagger`, `lyricsfinder` or `coverartfinder`. Delete that folder as well if you want nothing left.
 
 ### Report a problem
 
@@ -71,7 +73,7 @@ Each plugin has its own README with a section for developers: how it works, the 
 ### Writing your own plugin
 
 The [plugin quick start](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-QUICKSTART.md) and the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md) are in the MusicWaffle repository. 
-These two plugins are examples of a settings page, menu items, buttons in the track editor, web requests and texts in several languages.
+These plugins are examples of a settings page, menu items, buttons in the track editor, web requests and texts in several languages.
 
 ### Rules
 

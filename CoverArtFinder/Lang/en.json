@@ -1,0 +1,23 @@
+{
+  "Menu_AutoTag": "Cover art",
+  
+  "Editor_FindCover": "Find cover",
+  
+  "Message_Title": "Cover art",
+  "Message_Written": "Covers written",
+  "Message_HasCover": "Left alone (already has this or another cover)",
+  "Message_NoQuery": "Too few tags to search (needs an artist, and an album or a title)",
+  "Message_NotFound": "No cover found",
+  "Message_SourceFailed": "Source did not answer",
+  "Message_Failed": "Cover not written",
+  
+  "Settings_Title": "Cover art",
+  "Settings_Size": "Size of the cover",
+  "Settings_SizeHint": "Small is about 500 pixels, large about 1200 (the exact size depends on the source). A larger cover makes the file bigger.",
+  "Settings_SizeSmall": "Small (about 500 px)",
+  "Settings_SizeLarge": "Large (about 1200 px)",
+  "Settings_Replace": "Replace the covers tracks already have",
+  "Settings_ReplaceHint": "Off by default: a track that has a front cover is skipped. Only the front cover is ever changed, never another picture, a tag or the lyrics. This is for the Auto-tag item. The Find cover button of the editor fills the editor and you decide with Apply.",
+  "Settings_Sources": "Web sources",
+  "Settings_SourcesHint": "The sources are asked from the top, the first one that has a cover wins. To add or change a source put a JSON file with its description into this folder, then switch the plugin off and on:"
+}
