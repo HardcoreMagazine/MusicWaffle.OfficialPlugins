@@ -1,0 +1,37 @@
+{
+    "name": "MusicBrainz",
+    "description": "Open music encyclopedia. Searches recordings by title and artist, takes the one of about the same length, the album from the release that looks like the album of the track (else the oldest official album).",
+    "quality": 90,
+    "headers": { "User-Agent": "MusicWaffle-AutoTagger/1.0.0" },
+    "variables": {
+        "title": { "type": "title", "filters": [ "strip brackets", ["replace", "\"", ""], ["replace", "\\", ""] ] },
+        "artist": { "type": "artist", "filters": [ ["before", " feat.", " ft.", " featuring "], ["replace", "\"", ""], ["replace", "\\", ""] ] }
+    },
+    "requests": [
+        {
+            "url": "https://musicbrainz.org/ws/2/recording?query=recording%3A%22{title}%22%20AND%20artist%3A%22{artist}%22&fmt=json&limit=10",
+            "candidates": "recordings",
+            "match": { "title": "title", "artist": "artist-credit.*.name", "duration": "length", "durationDivisor": 1000, "durationTolerance": 10 },
+            "skip": "video",
+            "fields": { "year": "first-release-date" },
+            "filters": { "year": [ ["regex", "^(\\d{4}).*$", "$1"] ] },
+            "variants": {
+                "path": "releases",
+                "album": "title",
+                "prefer": [
+                    { "path": "status", "is": "Official" },
+                    { "path": "release-group.primary-type", "is": "Album" },
+                    { "path": "release-group.secondary-types.0", "isNot": "Compilation" },
+                    { "path": "release-group.secondary-types.0", "isNot": "Live" }
+                ],
+                "oldest": "date",
+                "fields": {
+                    "album": "title",
+                    "albumArtist": "artist-credit.*.name",
+                    "number": "media.0.track.0.number",
+                    "numberOfTotal": "media.0.track-count"
+                }
+            }
+        }
+    ]
+}

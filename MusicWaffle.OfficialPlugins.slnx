@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="AutoTagger/AutoTagger.csproj" />
   <Project Path="LyricsFinder/LyricsFinder.csproj" />
 </Solution>

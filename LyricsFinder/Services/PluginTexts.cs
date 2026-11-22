@@ -11,7 +11,13 @@ internal sealed class PluginTexts
 {
     public string this[string key]
     {
-        get { return _texts.TryGetValue(key, out var text) ? text : $"[{key}]"; }
+        get
+        {
+            lock (_gate)
+            {
+                return _texts.TryGetValue(key, out var text) ? text : $"[{key}]";
+            }
+        }
     }
     
     private const string FallbackLanguage = "en";
@@ -20,8 +26,9 @@ internal sealed class PluginTexts
     
     private readonly string _folder;
     private readonly IPluginLog _log;
+    private readonly Lock _gate = new();
     
-    private volatile Dictionary<string, string> _texts = [];
+    private Dictionary<string, string> _texts = [];
     
     public PluginTexts(string pluginFolder, IPluginLog log)
     {
@@ -44,7 +51,10 @@ internal sealed class PluginTexts
             }
         }
         
-        _texts = texts;
+        lock (_gate)
+        {
+            _texts = texts;
+        }
     }
     
     private Dictionary<string, string> Read(string code)
