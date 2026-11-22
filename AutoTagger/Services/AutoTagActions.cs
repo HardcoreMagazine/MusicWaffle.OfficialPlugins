@@ -12,6 +12,9 @@ namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
 /// </summary>
 internal sealed class AutoTagActions
 {
+    // the web sources that could not be reached for this many tracks in a row are not asked again in the run
+    private const int WebFailureLimit = 3;
+    
     private readonly IPluginUI _ui;
     private readonly IPluginLog _log;
     private readonly PluginTexts _texts;
@@ -22,6 +25,7 @@ internal sealed class AutoTagActions
     private readonly CancellationToken _shutdown;
     
     private int _busy;
+    private int _webFailuresInRow;
     
     public AutoTagActions(IPluginUI ui, IPluginLog log, PluginTexts texts, TagSettings settings, 
         NameParser parser, TagFinder finder, TagWriter writer, CancellationToken shutdown)
@@ -85,6 +89,7 @@ internal sealed class AutoTagActions
         var summary = new TagRunSummary { Total = tracks.Count };
         var templates = _settings.GetCustomTemplates();
         var useWeb = _settings.Web;
+        _webFailuresInRow = 0;
         foreach (var track in tracks)
         {
             _shutdown.ThrowIfCancellationRequested();
@@ -116,7 +121,8 @@ internal sealed class AutoTagActions
     }
     
     /// <summary>
-    /// The tags of the web sources for the track; null when there are none (counted in the summary and logged) or no source answered (counted in the summary)
+    /// The tags of the web sources for the track; null when there are none (counted in the summary and logged), no source answered
+    /// (counted in the summary) or the sources could not be reached for several tracks in a row (the track is counted, nothing is asked)
     /// </summary>
     private async Task<TagValues?> FindOnWebAsync(TrackInfo track, TagValues named, TagRunSummary summary)
     {
@@ -127,9 +133,19 @@ internal sealed class AutoTagActions
             return null;
         }
         
+        if (_webFailuresInRow >= WebFailureLimit)
+        {
+            // asking on would only make the run longer; the tags of the name are still written
+            summary.WebFailed++;
+            return null;
+        }
+        
         try
         {
             var found = await _finder.FindAsync(query, _shutdown).ConfigureAwait(false);
+            
+            // a source that has no tags for the track did answer
+            _webFailuresInRow = 0;
             if (found == null)
             {
                 summary.WebMissed++;
@@ -142,8 +158,31 @@ internal sealed class AutoTagActions
         {
             // the sources logged what went wrong; the tags of the name are still written
             summary.WebFailed++;
+            _webFailuresInRow = IsOutOfReach(ex) ? _webFailuresInRow + 1 : 0;
             _log.Info($"No web source answered for '{track.Location}': {ex.Message}");
+            if (_webFailuresInRow == WebFailureLimit)
+            {
+                _log.Info($"No web source answered for {WebFailureLimit} tracks in a row: the rest of the run does not ask them");
+            }
+            
             return null;
+        }
+    }
+    
+    /// <summary>
+    /// True when the sources could not be reached (no network, a time-out) or are down or too busy (429, 5xx). A refusal of one
+    /// request (400...) says nothing about the next track
+    /// </summary>
+    private static bool IsOutOfReach(Exception exception)
+    {
+        if (exception is not HttpRequestException http)
+        {
+            return false;
+        }
+        else
+        {
+            var status = (int?)http.StatusCode;
+            return status is null or 429 or >= 500;
         }
     }
     

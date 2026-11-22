@@ -3,7 +3,7 @@
 namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
-/// Regular expressions of the provider files. The options are letters, like in LyricsReloaded: i (ignore case),
+/// Regular expressions of the provider files. The options are letters: i (ignore case),
 /// s (a dot matches a line end), m (multiline), x (ignore white space in the pattern), e (only named groups),
 /// d (right to left), l (culture invariant), j (ECMAScript), c (accepted, does nothing). A capital letter does nothing
 /// </summary>

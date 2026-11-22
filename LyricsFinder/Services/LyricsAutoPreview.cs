@@ -68,7 +68,7 @@ internal sealed class LyricsAutoPreview
             var query = track != null && !track.HasLyrics && !_marks.IsMarked(location) ? LyricsQuery.From(track) : null;
             if (query != null)
             {
-                var result = await _finder.FindAsync(query, true, cancellationToken).ConfigureAwait(false);
+                var result = await FindLyricsAsync(query, location, cancellationToken).ConfigureAwait(false);
                 if (result != null)
                 {
                     await _preview.ShowAsync(location, result, cancellationToken).ConfigureAwait(false);
@@ -79,10 +79,27 @@ internal sealed class LyricsAutoPreview
         {
             // another track started, or the plugin is stopping
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // a track without a preview is nothing to bother the user with: no network is a normal thing (a source that failed
-            // is already in the log)
+            // a track without a preview is nothing to bother the user with: no window, a line in the log
+            _context.Log.Error($"The lyrics preview of '{location}' was not shown", ex);
+        }
+    }
+    
+    /// <summary>
+    /// Null when the sources have no lyrics for the track, or none of them answered. The sources log what went wrong; here a line
+    /// names the track (no network is a normal thing: not an error)
+    /// </summary>
+    private async Task<LyricsResult?> FindLyricsAsync(LyricsQuery query, string location, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await _finder.FindAsync(query, true, cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
+        {
+            _context.Log.Info($"No lyrics source answered for '{location}': {ex.Message}");
+            return null;
         }
     }
     

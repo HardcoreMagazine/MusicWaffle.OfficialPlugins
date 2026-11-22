@@ -89,7 +89,7 @@ internal sealed partial class NameTemplate
             return null;
         }
         
-        return new TagValues
+        var values = new TagValues
         {
             Artist = ReadText(match, "artist"),
             Title = ReadText(match, "title"),
@@ -98,6 +98,9 @@ internal sealed partial class NameTemplate
             Number = ReadNumber(match),
             Year = ReadText(match, YearGroup)
         };
+        
+        // a name that has only blanks where the tags are fits no template
+        return values.IsEmpty ? null : values;
     }
     
     private static string GetGroup(string name)
@@ -121,7 +124,15 @@ internal sealed partial class NameTemplate
     private static string? ReadText(Match match, string group)
     {
         var text = match.Groups[group];
-        return text.Success ? WhiteSpaceRegex().Replace(text.Value, " ").Trim() : null;
+        if (!text.Success)
+        {
+            return null;
+        }
+        else
+        {
+            var cleaned = WhiteSpaceRegex().Replace(text.Value, " ").Trim();
+            return cleaned.Length > 0 ? cleaned : null;
+        }
     }
     
     /// <summary>

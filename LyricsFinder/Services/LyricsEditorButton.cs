@@ -110,9 +110,10 @@ internal sealed class LyricsEditorButton
             {
                 // the plugin is stopping
             }
-            catch (InvalidOperationException)
+            catch (InvalidOperationException ex)
             {
-                // the editor moved to another track while the lyrics were coming: they are not for that track
+                // the editor moved to another track while the lyrics were coming: they are not for that track (the log has the reason)
+                _context.Log.Info($"The lyrics search for '{editor.Track.Location}' was stopped: {ex.Message}");
             }
             catch (Exception ex)
             {

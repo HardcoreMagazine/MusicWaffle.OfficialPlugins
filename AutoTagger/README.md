@@ -33,7 +33,8 @@ The plugin asks for two permissions:
 2. Right-click, then **Auto-tag > Tags from file name**.
 3. A small message tells you what happened.
 
-With the web option on, expect about one second per track: MusicBrainz allows about one request per second, and AutoTagger keeps to that. 100 tracks take about two minutes. The message appears at the end.
+With the web option on, expect about one second per track: MusicBrainz allows about one request per second, and AutoTagger keeps to that. 
+100 tracks take about two minutes. The message appears at the end.
 
 The menu item is shown only when the name of at least one selected file fits a template (see below).
 
@@ -48,6 +49,10 @@ The menu item is shown only when the name of at least one selected file fits a t
 | Tags not written | The file could not be written (read-only, in use, gone). The log has the reason |
 
 The first line is always shown. The others are shown only when their number is not zero.
+
+If the web source does not answer for 3 tracks in a row (no network / time-out, or it is down or too busy), 
+AutoTagger stops asking it for the rest of the run. 
+The tags from the file names are still written. The tracks that were not looked up are counted in "Web source did not answer".
 
 ## Read this before you run it
 
@@ -146,7 +151,7 @@ Built-in source: [MusicBrainz](https://musicbrainz.org), an open music encyclope
   The built-in source, MusicBrainz, receives the **artist and title** of the track. 
   The length of the track is used on your computer to compare and is not sent.
 - Like any web request, it shows your IP address to the service.
-- Requests carry the name of the plugin (`MusicWaffle-AutoTagger/1.0.0`) and the address of the MusicWaffle project, as MusicBrainz asks.
+- Requests carry the name of the plugin (`MusicWaffle-AutoTagger/1.0.0`).
 - No account, no key, no tracking. 
   The plugin sends requests only to the sources listed in its settings. 
   If you add a source of your own, it may receive the artist, title, album and length of a track, depending on how that source is written.
@@ -157,7 +162,7 @@ Built-in source: [MusicBrainz](https://musicbrainz.org), an open music encyclope
 |---|---|
 | No **Tags from file name** item in the menu | None of the selected file names fits a template, or the plugin is not ticked in Settings > Plugins |
 | "Not found on the web" for a track you know exists | The log has a line "No web source has tags for" with the file. The name or the tags may be spelled differently. Fix the spelling or add a template that reads the name better |
-| "Web source did not answer" | No network, or the service is down or too busy. A "busy" answer (503 or 429) is tried again twice, after a short pause. Try again later |
+| "Web source did not answer" | No network, or the service is down or too busy. A "busy" answer (503 or 429) is tried again twice, after a short pause. After 3 tracks in a row without an answer, the rest of the run is not looked up. Try again later |
 | "Tags not written" | The file may be read-only or in use by another program |
 
 For anything else, see how to report a problem in the MusicWaffle repository. 
@@ -174,6 +179,8 @@ Plugin errors are in the same logs. Say that the problem is with AutoTagger.
    and `TagFinder` asks the enabled sources in order of `quality`. The requests to one source are kept `requestInterval` apart, 
    and a 429 or 503 answer is tried again (see below). The first source that has tags for the track wins. 
    If none has, the track is counted as "not found on the web" and a line goes to the log.
+   When the sources could not be reached (no network, a time-out, a 429 or 5xx answer) for `WebFailureLimit` (3) tracks in a row, 
+   the rest of the run is not looked up: each of those tracks is counted as "web source did not answer" and the tags of the name are still written. 
 4. `TagValues.Merge`: the name wins, the web fills the rest.
 5. `TagWriter` writes only the tags that differ from what the file has. 
    Blank values are never written. Pictures and lyrics are never in `TrackChanges`.
