@@ -14,6 +14,8 @@
   "Settings_Title": "Lyrics",
   "Settings_AutoPreview": "Show lyrics of the playing track when it has none",
   "Settings_AutoPreviewHint": "Found lyrics are only shown. To write them into the file right-click the lyrics and choose Embed into file.",
+  "Settings_RemoveSectionTags": "Remove section tags from found lyrics",
+  "Settings_RemoveSectionTagsHint": "Lines that are only a tag in square brackets, like [Verse 1] or [Chorus], are left out. Applies to lyrics found after the change.",
   "Settings_Sources": "Sources",
   "Settings_SourcesHint": "Only the artist, title, album and length of a track are sent. The sources are asked from the top, the first one that has lyrics wins. To add or change a source put a JSON file with its description into this folder, then switch the plugin off and on:"
 }

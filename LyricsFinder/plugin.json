@@ -1,7 +1,7 @@
 {
   "id": "lyricsfinder",
   "name": "LyricsFinder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "MusicWaffle",
   "description": "Finds lyrics for tracks that have none: open APIs (LRCLIB, NetEase, lyrics.ovh). Sources are JSON files you can add or change.",
   "apiVersion": 1,

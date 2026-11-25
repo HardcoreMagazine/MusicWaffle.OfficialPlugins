@@ -9,6 +9,8 @@ and shows them in the lyrics pane. You decide whether they go into the file.
 
 - It writes **plain text lyrics only**. 
   When a service has lyrics with timing (synced), the plugin keeps the text and drops the timestamps, because the timing is often wrong.
+- It leaves out the section tags that some services put into lyrics (lines that are only a tag in square brackets, like `[Verse 1]` or `[Chorus]`). 
+  This can be switched off in the settings.
 - It never replaces lyrics that a file already has.
 
 ## Install
@@ -87,6 +89,7 @@ A mark ends by itself when lyrics get into the file, whoever wrote them.
 | Setting | What it does |
 |---|---|
 | Show lyrics of the playing track when it has none | On by default. Off: no automatic search |
+| Remove section tags from found lyrics | On by default. Lines that are only a tag in square brackets (`[Verse 1]`, `[Chorus]`, `[Bridge: Artist]`) are left out of the lyrics the services give. Applies to lyrics found after the change. Lyrics that a file already has are not touched |
 | Sources | One switch per service. The services are asked from the top, the first one that has lyrics wins |
 
 ## What it searches with

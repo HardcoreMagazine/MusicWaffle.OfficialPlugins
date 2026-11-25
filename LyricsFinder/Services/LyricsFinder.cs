@@ -185,7 +185,7 @@ internal sealed class LyricsFinder
             {
                 try
                 {
-                    var found = await provider.FindAsync(query, cancellationToken).ConfigureAwait(false);
+                    var found = Prepare(await provider.FindAsync(query, cancellationToken).ConfigureAwait(false));
                     answered = true;
                     if (found == null)
                     {
@@ -221,7 +221,7 @@ internal sealed class LyricsFinder
     {
         try
         {
-            var found = await provider.FindAsync(query, cancellationToken).ConfigureAwait(false);
+            var found = Prepare(await provider.FindAsync(query, cancellationToken).ConfigureAwait(false));
             if (found != null)
             {
                 return found;
@@ -237,6 +237,20 @@ internal sealed class LyricsFinder
         return null;
     }
     
+    /// <summary>
+    /// The lyrics as the user wants them: without the section tags when that is switched on. Null when nothing is left
+    /// </summary>
+    private LyricsResult? Prepare(LyricsResult? found)
+    {
+        if (found == null || !_settings.RemoveSectionTags)
+        {
+            return found;
+        }
+
+        var plain = LyricsText.StripSectionTags(found.Plain);
+        return plain == null ? null : new LyricsResult { Source = found.Source, Plain = plain };
+    }
+
     private void LogMiss(ILyricsProvider provider, LyricsQuery query)
     {
         _log.Info($"Lyrics source '{provider.Name}' has no lyrics for '{query.Artist} - {query.Title}'");

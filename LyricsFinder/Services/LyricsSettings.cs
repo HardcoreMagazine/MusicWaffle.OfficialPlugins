@@ -9,10 +9,19 @@ namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 internal sealed class LyricsSettings
 {
     public const string AutoPreviewKey = "autoPreview";
-    
+    public const string RemoveSectionTagsKey = "removeSectionTags";
+
     public bool AutoPreview
     {
         get { return _settings.Get(AutoPreviewKey, true); }
+    }
+
+    /// <summary>
+    /// Lines that are only a tag in square brackets ("[Chorus]") are left out of the lyrics the sources give
+    /// </summary>
+    public bool RemoveSectionTags
+    {
+        get { return _settings.Get(RemoveSectionTagsKey, true); }
     }
     
     private readonly IPluginSettings _settings;
@@ -42,6 +51,13 @@ internal sealed class LyricsSettings
                 Key = AutoPreviewKey,
                 Label = _texts["Settings_AutoPreview"],
                 Description = _texts["Settings_AutoPreviewHint"],
+                Default = true
+            },
+            new ToggleSetting
+            {
+                Key = RemoveSectionTagsKey,
+                Label = _texts["Settings_RemoveSectionTags"],
+                Description = _texts["Settings_RemoveSectionTagsHint"],
                 Default = true
             },
             new HeadingSetting { Label = _texts["Settings_Sources"], Description = $"{_texts["Settings_SourcesHint"]} {_providersFolder}" }
