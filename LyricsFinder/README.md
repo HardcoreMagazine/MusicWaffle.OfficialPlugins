@@ -296,7 +296,8 @@ LyricsFinder/
 
 How to build and install a plugin, the permissions and the API are described in the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md).
 
-## ⚖️ License
-Licensed under [AGPL-3](LICENSE.md). 
+## Licensing
 
-NOTE: Third-party dependencies may have their own licensing requirements.
+This project is licensed under the [AGPL-3 License](LICENSE.md)
+
+Note that **dependencies may have their own specific licensing requirements**

@@ -82,14 +82,15 @@ These plugins are examples of a settings page, menu items, buttons in the track 
 - A change to what a plugin sends over the network (an address, a header, the data in a request) 
   also changes the privacy part of its README and the text of its settings page, in the same change.
 
-## ❗ AI (LLMs) Disclaimer
+## AI (LLMs) Disclaimer
 AI was used to generate parts of the code. All changes were reviewed by at least 1 human. 
 
 LLMs are great, but AI-generated code should never be blindly trusted\*\*.
 
 \*\* - author's own opinion.
 
-## ⚖️ License
-Licensed under [AGPL-3](LICENSE.md). 
+## Licensing
 
-NOTE: Third-party dependencies may have their own licensing requirements.
+This project is licensed under the [AGPL-3 License](LICENSE.md)
+
+Note that **dependencies may have their own specific licensing requirements**
