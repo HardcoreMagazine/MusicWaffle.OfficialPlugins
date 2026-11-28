@@ -151,7 +151,7 @@ Built-in source: [MusicBrainz](https://musicbrainz.org), an open music encyclope
   The built-in source, MusicBrainz, receives the **artist and title** of the track. 
   The length of the track is used on your computer to compare and is not sent.
 - Like any web request, it shows your IP address to the service.
-- Requests carry the name of the plugin (`MusicWaffle-AutoTagger/1.0.0`).
+- Requests say who is asking (the `User-Agent`): the name and version of MusicWaffle, the name of the plugin and the address of the MusicWaffle project page.
 - No account, no key, no tracking. 
   The plugin sends requests only to the sources listed in its settings. 
   If you add a source of your own, it may receive the artist, title, album and length of a track, depending on how that source is written.

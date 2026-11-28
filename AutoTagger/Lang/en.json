@@ -10,7 +10,7 @@
   
   "Settings_Title": "Auto tagger",
   "Settings_Web": "Look up the other tags on the web",
-  "Settings_WebHint": "Only the artist, title and length of a track are sent. The tags found in the file name are written as they are, the web fills what the name does not say. Cover art and lyrics are never touched.",
+  "Settings_WebHint": "Only the artist and title of a track are sent. The tags found in the file name are written as they are, the web fills what the name does not say. Cover art and lyrics are never touched.",
   "Settings_Templates": "Templates",
   "Settings_TemplatesHint": "The file name (without the extension) is read with your templates first, then with the built-in ones (listed below). Names: %artist%, %title%, %album%, %albumartist%, %number%, %year%. Two names need a text between them.",
   "Settings_Template": "Custom template",

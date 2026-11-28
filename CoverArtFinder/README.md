@@ -119,10 +119,11 @@ Built-in source: [Cover Art Archive](https://coverartarchive.org), covers upload
   The length of the track is used on your computer to compare and is not sent.
 - The Cover Art Archive (coverartarchive.org) gets the ID of the album that MusicBrainz named. The picture is sent from archive.org. 
 - Like any web request, it shows your IP address to the services.
-- Requests carry the name of the plugin (`MusicWaffle-CoverArtFinder/1.0.0`).
+- Requests say who is asking (the `User-Agent`): 
+  the name and version of MusicWaffle, the name of the plugin and the address of the MusicWaffle project page.
 - No account, no key, no tracking. 
   The plugin sends requests only to the sources listed in its settings. 
-  If you add a source of your own, it may receive the artist, album artist, album, title and length of a track, depending on how that source is written.
+  If you add a source of your own, it may receive the artist, album artist, album, and title of a track, depending on how that source is written.
 
 ## When something does not work
 

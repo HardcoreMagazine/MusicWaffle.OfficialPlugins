@@ -43,6 +43,7 @@ MusicWaffle looks for plugins when it starts, so a plugin you add, remove or cha
 No account and no key are needed. 
 Nothing is sent to the authors of MusicWaffle. 
 Like any web request, a request shows your IP address to the service. 
+Every request also says who is asking: MusicWaffle, the plugin and the address of the MusicWaffle project page. 
 Details are in the README of each plugin.
 
 ### Switch off or remove a plugin

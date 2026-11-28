@@ -3,7 +3,6 @@
     "description": "Covers uploaded by the MusicBrainz community. Finds the album by artist and album title (else the track by artist and title) on MusicBrainz, then takes the front cover from coverartarchive.org.",
     "quality": 90,
     "requestInterval": 1100,
-    "headers": { "User-Agent": "MusicWaffle-CoverArtFinder/1.0.0" },
     "sizes": { "small": "500", "large": "1200" },
     "variables": {
         "album": { "type": "album", "filters": [ "strip brackets", ["replace", "\"", ""], ["replace", "\\", ""] ] },
