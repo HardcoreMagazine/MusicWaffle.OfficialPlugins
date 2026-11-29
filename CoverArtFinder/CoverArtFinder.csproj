@@ -14,8 +14,15 @@
         <!-- Embed debug info into DLL on Release builds -->
         <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
         <!-- hides the folder of the build computer in the file paths of error messages; the line numbers stay -->
-        <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=CoverArtFinder</PathMap>
+        <PathMap Condition="'$(Configuration)' == 'Release'">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..'))=OfficialPlugins</PathMap>
     </PropertyGroup>
+
+    <ItemGroup>
+        <!-- source files that several plugins share live in ..\Shared; each plugin compiles them into its own library, so there is no extra DLL -->
+        <!-- ConditionChecker and RequestPacer are left out: this plugin does not use them -->
+        <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)"/>
+        <Using Include="MusicWaffle.OfficialPlugins.Shared"/>
+    </ItemGroup>
 
     <ItemGroup>
         <Reference Include="MusicWaffle.Plugins">

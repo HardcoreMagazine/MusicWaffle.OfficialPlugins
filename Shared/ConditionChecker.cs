@@ -1,7 +1,6 @@
 ﻿using System.Text.Json;
-using MusicWaffle.OfficialPlugins.AutoTagger.Models;
 
-namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
+namespace MusicWaffle.OfficialPlugins.Shared;
 
 /// <summary>
 /// The conditions of a provider file ("require", "prefer"): the value at a path is, or is not, a given one

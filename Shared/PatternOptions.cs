@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Services;
+namespace MusicWaffle.OfficialPlugins.Shared;
 
 /// <summary>
 /// Regular expressions of the provider files. The options are letters: i (ignore case),

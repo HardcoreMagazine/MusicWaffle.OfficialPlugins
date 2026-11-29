@@ -1,4 +1,4 @@
-﻿namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
+﻿namespace MusicWaffle.OfficialPlugins.Shared;
 
 /// <summary>
 /// Keeps the requests to one source apart: the next one waits until the interval since the last one has passed, whoever asks.

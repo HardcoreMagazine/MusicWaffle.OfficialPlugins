@@ -306,6 +306,8 @@ CoverArtFinder/
 └── Services/                the work
 ```
 
+The project also compiles the code of the `Shared` folder of the repository: `CandidateMatcher`, `ConditionChecker`, `ConditionConfig`, `JsonPath`, `PatternOptions`, `PluginTexts`, `RequestPacer`, `UrlTemplate`.
+
 How to build and install a plugin, the permissions and the API are described in the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md).
 
 ## Licensing

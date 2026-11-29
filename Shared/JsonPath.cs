@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using System.Text.Json;
 
-namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Services;
+namespace MusicWaffle.OfficialPlugins.Shared;
 
 /// <summary>
 /// Paths into a JSON document: "response.sections.0.hits" (a number is a place in a list), "artists.*.name" ("*" = every element

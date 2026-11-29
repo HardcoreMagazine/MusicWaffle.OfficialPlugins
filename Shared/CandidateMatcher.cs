@@ -2,7 +2,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Services;
+namespace MusicWaffle.OfficialPlugins.Shared;
 
 /// <summary>
 /// Tells how much a title or an artist of a search result looks like the one of the track
