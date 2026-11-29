@@ -8,6 +8,13 @@
         <RootNamespace>MusicWaffle.OfficialPlugins.CoverArtFinder</RootNamespace>
         <Product>MusicWaffle.OfficialPlugins.CoverArtFinder</Product>
         <IsPackable>false</IsPackable>
+
+        <!-- the plugin has no libraries of its own, so there is nothing for a .deps.json to describe -->
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <!-- Embed debug info into DLL on Release builds -->
+        <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+        <!-- hides the folder of the build computer in the file paths of error messages; the line numbers stay -->
+        <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=CoverArtFinder</PathMap>
     </PropertyGroup>
 
     <ItemGroup>

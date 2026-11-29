@@ -8,16 +8,23 @@
         <RootNamespace>MusicWaffle.OfficialPlugins.AutoTagger</RootNamespace>
         <Product>MusicWaffle.OfficialPlugins.AutoTagger</Product>
         <IsPackable>false</IsPackable>
+
+        <!-- the plugin has no libraries of its own, so there is nothing for a .deps.json to describe -->
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <!-- Embed debug info into DLL on Release builds -->
+        <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+        <!-- hides the folder of the build computer in the file paths of error messages; the line numbers stay -->
+        <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildProjectDirectory)=AutoTagger</PathMap>
     </PropertyGroup>
 
     <ItemGroup>
-      <Reference Include="MusicWaffle.Plugins">
-        <HintPath>..\lib\MusicWaffle.Plugins.dll</HintPath>
-        <Private>false</Private>
-      </Reference>
-      <Content Include="plugin.json;Lang\*.json;Providers\*.json"
-               CopyToOutputDirectory="PreserveNewest"
-               CopyToPublishDirectory="PreserveNewest"/>
+        <Reference Include="MusicWaffle.Plugins">
+            <HintPath>..\lib\MusicWaffle.Plugins.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Content Include="plugin.json;Lang\*.json;Providers\*.json"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest"/>
     </ItemGroup>
 
 </Project>
