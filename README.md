@@ -65,7 +65,31 @@ The log files of MusicWaffle help most: see how to report a problem in the Music
 ### Build
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
-- The plugin API, `MusicWaffle.Plugins.dll`. It comes with MusicWaffle. A plugin references it for compiling only and does not ship it.
+- The plugin API, `MusicWaffle.Plugins.dll`, is in the `lib` folder. 
+  A plugin references it for compiling only, and does not ship it.
+  To build for a newer MusicWaffle, replace it with the file from that version. 
+  It is the same on every system.
+
+In the folder of this repository:
+
+```
+dotnet build MusicWaffle.OfficialPlugins.slnx -c Release
+```
+
+The output folder of each plugin is the plugin folder: `<plugin>/bin/Release/net10.0` (the library, `plugin.json`, `Lang`, `Providers`).
+For a folder with the name of the plugin, ready to zip (the folder itself at the top of the zip):
+
+```
+dotnet publish AutoTagger -c Release -o dist/AutoTagger
+```
+
+A Debug build generates a `.pdb` file: do NOT ship it.
+
+The `Shared` folder holds source files that more than one plugin uses (for example `JsonPath`). 
+Each plugin lists them in its project file and compiles them into its own library: there is no shared library, and a plugin folder holds only the files above.
+
+The `PathMap` of the project files maps the repository folder instead of the project folder, because the files of `Shared` lie outside the project folder.
+To use a plugin as a model for your own, copy the plugin folder and the `Shared` files it lists.
 
 How to set up the project file, build and package a plugin is in chapter 4 of the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md#4-project-setup-and-packaging).
 

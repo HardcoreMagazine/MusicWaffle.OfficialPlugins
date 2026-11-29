@@ -12,13 +12,13 @@ namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Services;
 /// </summary>
 internal sealed partial class ProviderRequest
 {
-    private const int MaxCandidates = 5;
-    private const string FieldSeparator = ", ";
-    
     /// <summary>
     /// True when an address of the request uses "{size}"
     /// </summary>
     public bool UsesSize { get; }
+    
+    private const int MaxCandidates = 5;
+    private const string FieldSeparator = ", ";
     
     private readonly RequestConfig _config;
     private readonly ResultChooser _chooser;
