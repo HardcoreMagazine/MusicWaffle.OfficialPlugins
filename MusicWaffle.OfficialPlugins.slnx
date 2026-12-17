@@ -1,11 +1,7 @@
 <Solution>
-  <Configurations>
-    <BuildType Name="Debug" />
-    <BuildType Name="Release" />
-    <Platform Name="Any CPU" />
-  </Configurations>
   
   <Project Path="AutoTagger/AutoTagger.csproj" />
   <Project Path="CoverArtFinder/CoverArtFinder.csproj" />
   <Project Path="LyricsFinder/LyricsFinder.csproj" />
+  <Project Path="RadioExporter/RadioExporter.csproj" />
 </Solution>
