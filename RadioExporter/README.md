@@ -78,7 +78,7 @@ A save that fails or is cancelled leaves nothing behind.
 
 | Setting | What it does |
 |---|---|
-| Folder for the files | Where the files go. It must be a full path. The folder is created when it does not exist. The default is the folder `MusicWaffle radio` inside your Music folder (inside your home folder when the system has no Music folder). Empty means the default |
+| Folder for the files | Where the files go. Press **Browse** to pick the folder, or write a full path. The folder is created when it does not exist. The default is the folder `MusicWaffle - Recordings` inside your OS 'Music' folder. Empty text box means the default path will be used. |
 
 ## Privacy
 

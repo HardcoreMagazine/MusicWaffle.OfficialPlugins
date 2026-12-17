@@ -11,7 +11,7 @@ internal sealed class RadioSettings
     public const string FolderKey = "folder";
     
     /// <summary>
-    /// The Music folder of the system plus "MusicWaffle radio" (the folder of the user when the system has no Music folder)
+    /// The Music folder of the system plus "MusicWaffle - Recordings" (the folder of the user when the system has no Music folder)
     /// </summary>
     public static string DefaultFolder
     {
@@ -35,7 +35,7 @@ internal sealed class RadioSettings
         }
     }
     
-    private const string FolderName = "MusicWaffle radio";
+    private const string FolderName = "MusicWaffle - Recordings";
     
     private readonly IPluginSettings _settings;
     private readonly PluginTexts _texts;
@@ -56,7 +56,7 @@ internal sealed class RadioSettings
             Items =
             [
                 new HeadingSetting { Label = _texts["Settings_Title"] },
-                new TextSetting
+                new FolderSetting
                 {
                     Key = FolderKey,
                     Label = _texts["Settings_Folder"],
