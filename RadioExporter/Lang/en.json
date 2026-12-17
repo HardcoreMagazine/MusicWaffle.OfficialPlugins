@@ -1,0 +1,16 @@
+{
+  "Menu_Save": "Save the buffer",
+  "Menu_Saving": "Saving the buffer",
+  
+  "Message_Title": "Radio buffer",
+  "Message_Saved": "Saved",
+  "Message_Length": "Length",
+  "Message_Folder": "Folder",
+  "Message_NothingHeld": "Nothing to save: the player holds less than a second of the station",
+  "Message_BadFolder": "The folder in the settings is not a full path",
+  "Message_Failed": "The buffer was not saved",
+  
+  "Settings_Title": "Radio buffer",
+  "Settings_Folder": "Folder for the files",
+  "Settings_FolderHint": "Where the saved files go. It must be a full path. The folder is created when it does not exist. Empty: the default folder."
+}

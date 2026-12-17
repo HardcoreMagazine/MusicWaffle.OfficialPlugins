@@ -7,6 +7,7 @@ The official plugins for [MusicWaffle](https://github.com/HardcoreMagazine/Music
 | [AutoTagger](AutoTagger/README.md) | Fills in the tags of your tracks from their file names and, if you allow it, from the web (MusicBrainz) | `network`: go online<br>`tracks.write`: change the tags, lyrics and pictures of your files |
 | [LyricsFinder](LyricsFinder/README.md) | Finds lyrics for tracks that have none (LRCLIB, NetEase Cloud Music, lyrics.ovh) | `network`: go online<br>`tracks.read`: read the tags and lyrics of your files<br>`tracks.write`: change the tags, lyrics and pictures of your files<br>`playback.read`: see which track is playing |
 | [CoverArtFinder](CoverArtFinder/README.md) | Finds the front cover of your tracks (Cover Art Archive) | `network`: go online<br>`tracks.read`: read the tags, lyrics and pictures of your files<br>`tracks.write`: change the tags, lyrics and pictures of your files |
+| [RadioExporter](RadioExporter/README.md) | Exports the current radio buffer as an MP3 file | `radio.buffer`: see and copy the part of a radio station that the player holds in memory |
 
 ## For users
 

@@ -4,6 +4,34 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <AssemblyName>MusicWaffle.OfficialPlugins.RadioExporter</AssemblyName>
+        <RootNamespace>MusicWaffle.OfficialPlugins.RadioExporter</RootNamespace>
+        <Product>MusicWaffle.OfficialPlugins.RadioExporter</Product>
+        <IsPackable>false</IsPackable>
+
+        <!-- the plugin has no libraries of its own, so there is nothing for a .deps.json to describe -->
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <!-- Embed debug info into DLL on Release builds -->
+        <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+        <!-- hides the folder of the build computer in the file paths of error messages; the line numbers stay -->
+        <PathMap Condition="'$(Configuration)' == 'Release'">$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/..'))=OfficialPlugins</PathMap>
     </PropertyGroup>
+
+    <ItemGroup>
+        <!-- source files that several plugins share live in ..\Shared; each plugin compiles the ones it needs into its own library, so there is no extra DLL -->
+        <Compile Include="..\Shared\PluginTexts.cs" Link="Shared\PluginTexts.cs"/>
+        <!-- lets the code use the classes of Shared without a "using" line in every file -->
+        <Using Include="MusicWaffle.OfficialPlugins.Shared"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="MusicWaffle.Plugins">
+            <HintPath>..\lib\MusicWaffle.Plugins.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Content Include="plugin.json;Lang\*.json"
+                 CopyToOutputDirectory="PreserveNewest"
+                 CopyToPublishDirectory="PreserveNewest"/>
+    </ItemGroup>
 
 </Project>

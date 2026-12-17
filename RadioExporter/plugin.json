@@ -1,0 +1,11 @@
+{
+  "id": "radioexporter",
+  "name": "RadioExporter",
+  "version": "1.0.1",
+  "author": "MusicWaffle",
+  "description": "Exports (saves) the current radio buffer as an MP3 file.",
+  "apiVersion": 1,
+  "minAppVersion": "2.4.1",
+  "entry": "MusicWaffle.OfficialPlugins.RadioExporter.dll",
+  "permissions": ["radio.buffer"]
+}
