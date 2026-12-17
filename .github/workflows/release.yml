@@ -1,0 +1,105 @@
+name: Release
+
+# Manual: Actions > Release > Run workflow, then type the version of the bundle (for example 1.2.0).
+# The version is the one of the whole set of official plugins. It is not the version of a plugin, and no file of the repository holds it.
+# Every plugin is built and packed in a job of its own: "<Plugin>.zip" holds one folder named after the plugin (the plugins are the same on Windows and Linux).
+# The zips are attached to one draft release. The draft has no tag until it is published: one click on "Publish release".
+# Running a version again replaces its draft.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version of the plugin bundle, not of a plugin (for example 1.2.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the version
+        run: '[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "The version must look like 1.2.0, got: $VERSION"; exit 1; }'
+
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" > /dev/null 2>&1; then
+            echo "::error title=Tag exists::The tag $VERSION already exists. Use a new version, or delete its release and the tag first."
+            exit 1
+          fi
+          # a draft left from an earlier run is replaced
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release delete "$VERSION" --repo "$GITHUB_REPOSITORY" --yes
+          fi
+          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+
+  plugin:
+    name: ${{ matrix.plugin }}
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        # a new plugin is added here
+        plugin: [AutoTagger, CoverArtFinder, LyricsFinder, RadioExporter]
+    runs-on: ubuntu-latest
+    env:
+      PLUGIN: ${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      # the output folder is the plugin folder: the library, plugin.json, Lang, Providers
+      - name: Publish the plugin
+        run: dotnet publish "$PLUGIN" -c Release -o "dist/$PLUGIN"
+
+      - name: Check the plugin folder
+        run: |
+          set -euo pipefail
+          dir="dist/$PLUGIN"
+          if [[ ! -f "$dir/plugin.json" ]]; then
+            echo "::error title=Plugin folder::$dir has no plugin.json."
+            exit 1
+          fi
+          entry=$(jq -r '.entry' "$dir/plugin.json")
+          if [[ ! -f "$dir/$entry" ]]; then
+            echo "::error title=Plugin folder::plugin.json names the library '$entry', and $dir does not have it."
+            exit 1
+          fi
+          if [[ -n "$(find "$dir" \( -name '*.pdb' -o -name 'MusicWaffle.Plugins.dll' \) -print -quit)" ]]; then
+            echo "::error title=Plugin folder::$dir has a .pdb file or MusicWaffle.Plugins.dll: a plugin does not ship them."
+            exit 1
+          fi
+
+      # the zip has the name of the plugin and holds one folder with the same name
+      - name: Pack the plugin
+        run: |
+          set -euo pipefail
+          (cd dist && 7z a -tzip -mx=9 -mfb=258 -mpass=15 "../$PLUGIN.zip" "$PLUGIN" > /dev/null)
+          7z t "$PLUGIN.zip" > /dev/null
+          entries=$(unzip -Z1 "$PLUGIN.zip")
+          if [[ -n "$(grep -v "^$PLUGIN/" <<< "$entries" || true)" ]]; then
+            echo "::error title=Zip::$PLUGIN.zip has entries outside the folder $PLUGIN."
+            exit 1
+          fi
+          if ! grep -qx "$PLUGIN/plugin.json" <<< "$entries"; then
+            echo "::error title=Zip::$PLUGIN.zip has no $PLUGIN/plugin.json."
+            exit 1
+          fi
+
+      - name: Attach the zip to the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$VERSION" "$PLUGIN.zip" --repo "$GITHUB_REPOSITORY" --clobber
