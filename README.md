@@ -53,7 +53,7 @@ Details are in the README of each plugin.
 - To remove it, close MusicWaffle and delete its folder from the plugins folder.
 - What a plugin keeps (its settings, your own sources, the "no lyrics" marks) is in its data 
   folder: `~/.config/MusicWaffle/PluginData/<id>` on Linux, `%appdata%\MusicWaffle\PluginData\<id>` on Windows. 
-  The `id` is `autotagger`, `lyricsfinder` or `coverartfinder`. Delete that folder as well if you want nothing left.
+  The `id` is `autotagger`, `lyricsfinder`, `coverartfinder` or `radioexporter`. Delete that folder as well if you want nothing left.
 
 ### Report a problem
 
@@ -92,18 +92,18 @@ Each plugin lists them in its project file and compiles them into its own librar
 The `PathMap` of the project files maps the repository folder instead of the project folder, because the files of `Shared` lie outside the project folder.
 To use a plugin as a model for your own, copy the plugin folder and the `Shared` files it lists.
 
-How to set up the project file, build and package a plugin is in chapter 4 of the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md#4-project-setup-and-packaging).
+How to set up the project file, build and package a plugin is in chapter 4 of the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/en/PLUGIN-GUIDE.md#4-project-setup-and-packaging).
 
 Each plugin has its own README with a section for developers: how it works, the format of its source files and how to translate it.
 
 ### Writing your own plugin
 
-The [plugin quick start](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-QUICKSTART.md) and the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md) are in the MusicWaffle repository. 
+The [plugin quick start](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/en/PLUGIN-QUICKSTART.md) and the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/en/PLUGIN-GUIDE.md) are in the MusicWaffle repository. 
 These plugins are examples of a settings page, menu items, buttons in the track editor, web requests and texts in several languages.
 
 ### Rules
 
-- The code follows the rules of MusicWaffle: see [CONTRIBUTING.md](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/CONTRIBUTING.md).
+- The code follows the rules of MusicWaffle: see [CONTRIBUTING.md](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/CONTRIBUTING.md).
 - Changes made with AI tools: see [AGENTS.md](AGENTS.md).
 - A change to what a plugin sends over the network (an address, a header, the data in a request) 
   also changes the privacy part of its README and the text of its settings page, in the same change.

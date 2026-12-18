@@ -1,7 +1,7 @@
 # AI tools and agents
 
 Contributions made with AI tools (LLMs, assistants, coding agents) are welcome.
-They follow the same rules as any other contribution: the rules of MusicWaffle, in [CONTRIBUTING.md](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/CONTRIBUTING.md).
+They follow the same rules as any other contribution: the rules of MusicWaffle, in [CONTRIBUTING.md](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/CONTRIBUTING.md).
 The tool does not change who is responsible: the person who submits the change is.
 
 ## For the person submitting
@@ -15,8 +15,8 @@ The tool does not change who is responsible: the person who submits the change i
 
 ## For the agent
 
-- Read [CONTRIBUTING.md](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/CONTRIBUTING.md) before you change code. Follow it, including member order and the placement of nested methods.
-- Read the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/docs/en/PLUGIN-GUIDE.md) before you use the plugin API. Never implement the interfaces of the API (`IPluginContext` and the like): only the application does.
+- Read [CONTRIBUTING.md](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/CONTRIBUTING.md) before you change code. Follow it, including member order and the placement of nested methods.
+- Read the [plugin guide](https://github.com/HardcoreMagazine/MusicWaffle/blob/HEAD/documentation/en/PLUGIN-GUIDE.md) before you use the plugin API. Never implement the interfaces of the API (`IPluginContext` and the like): only the application does.
 - Do only what was asked. Do not restyle or restructure other code. A request to move code means moving it and nothing else.
 - If code, data, a file or a requirement is missing, say so and ask. Do not guess and do not invent.
 - Fixing a bug: reproduce it first. If you cannot, stop and report that.
