@@ -71,7 +71,7 @@ When nothing is found the editor stays as it is; the log says why.
 The first line is always shown. The others are shown only when their number is not zero. 
 Every line counts tracks, not albums.
 
-If the web does not answer for 3 albums in a row (no network, a time-out, or it is down or too busy), CoverArtFinder stops asking for the rest of the run. 
+If the web does not answer for 3 tracks in a row (no network, a time-out, or it is down or too busy), CoverArtFinder stops asking for the rest of the run. 
 The tracks that were not looked up are counted in "Source did not answer".
 
 ## Read this before you run it
@@ -131,7 +131,7 @@ Built-in source: [Cover Art Archive](https://coverartarchive.org), covers upload
 |---|---|
 | No **Cover art** item in the Auto-tag menu | None of the selected tracks has an artist and an album or a title, or the plugin is not ticked in Settings > Plugins |
 | "No cover found" for an album you know exists | The log has a line "has no cover for" with the album. The tags may be spelled differently (fix them and try again), or the album has no cover in the Cover Art Archive |
-| "Source did not answer" | No network, or the service is down or too busy. A "busy" answer (503 or 429) is tried again twice, after a short pause. After 3 albums in a row without an answer, the rest of the run is not looked up. Try again later |
+| "Source did not answer" | No network, or the service is down or too busy. A "busy" answer (503 or 429) is tried again twice, after a short pause. After 3 tracks in a row without an answer, the rest of the run is not looked up. Try again later |
 | The button in the editor does nothing | The log says why: too few tags, no cover found, or no more covers than the one shown |
 | "Cover not written" | The file may be read-only or in use by another program |
 
@@ -151,7 +151,7 @@ Plugin errors are in the same logs. Say that the problem is with CoverArtFinder.
    At most 3 candidates are downloaded for one search; the first picture wins. 
    If no source has one, the track is counted as "no cover found" and a line goes to the log. 
    The result of a search is kept for the run (20 searches at most), so the tracks of one album share it. 
-   When the sources could not be reached (no network, a time-out, a 429 or 5xx answer) for `SourceFailureLimit` (3) albums in a row, 
+   When the sources could not be reached (no network, a time-out, a 429 or 5xx answer) for `SourceFailureLimit` (3) tracks in a row, 
    the rest of the run is not looked up: each of those tracks is counted as "source did not answer".
 4. `CoverWriter.WriteFrontAsync` writes only `PictureType.Front` into `TrackChanges.Pictures`. A picture that is the one the file has is not written again.
 5. `CoverRunSummary` is turned into the end message. Only one run works at a time: a click during a run is ignored.
