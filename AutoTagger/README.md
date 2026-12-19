@@ -246,7 +246,7 @@ Filters change a text, one after another. A filter is a name (`"lowercase"`) or 
 |---|---|
 | `lowercase`, `uppercase`, `trim` | As the names say |
 | `["replace", from, to]` | Replaces a text |
-| `["regex", pattern, replacement, options]` | Replaces by a regular expression. Options (optional): `i`, `s`, `m`, `x` |
+| `["regex", pattern, replacement, options]` | Replaces by a regular expression. Options (optional), as letters: `i` ignore case, `s` a dot matches a line end, `m` multiline, `x` ignore white space in the pattern, `e` only named groups capture, `d` right to left, `l` culture invariant, `j` ECMAScript. Any other letter does nothing |
 | `["before", text, ...]` | Keeps what is in front of the first of the texts |
 | `strip accents`, `strip brackets`, `decode html` | As the names say |
 

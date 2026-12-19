@@ -200,7 +200,7 @@ Request:
 | `format` | `json` (default) or `html` |
 | `headers` | Added to the headers of the source for this request |
 | `filters` | Applied to every text the request found, one after another |
-| `validations` | A text has to pass these to be lyrics: `["contains", text]`, `["not contains", text]`, `["matches", regex, options]`, `["not matches", regex, options]` |
+| `validations` | A text has to pass these to be lyrics: `["contains", text]`, `["not contains", text]`, `["matches", regex, options]`, `["not matches", regex, options]` (the options are the letters of the `regex` filter below) |
 | `minLength` | A text with fewer characters is not lyrics |
 
 For `json`:
@@ -222,7 +222,7 @@ which only a `lookup` may have. Every entry of a `lookup` list has to take the s
 For `html`: `extract` is a list of ways to find the lyrics in the page, tried in order. 
 Each has either an `element` (`"div[data-lyrics-container=true]"`: a tag name 
 and one attribute test `[name]`, `[name=value]`, `[name*=part]`, `[name^=start]`, `[name$=end]`) 
-or a `pattern` (a regular expression with a group named `lyrics`), plus `exclude`, `options`, `all` and `filters`. 
+or a `pattern` (a regular expression with a group named `lyrics`), plus `exclude`, `options` (the letters of the `regex` filter below), `all` and `filters`. 
 An `html` request has `extract` and none of `plain`, `synced`, `candidates`.
 
 Filters change a text, one after another. A filter is a name (`"lowercase"`) or a list with its arguments (`["replace", "&", "and"]`):
@@ -231,7 +231,7 @@ Filters change a text, one after another. A filter is a name (`"lowercase"`) or 
 |---|---|
 | `lowercase`, `uppercase`, `trim` | As the names say |
 | `["replace", from, to]` | Replaces a text |
-| `["regex", pattern, replacement, options]` | Replaces by a regular expression. Options (optional): `i`, `s`, `m`, `x` |
+| `["regex", pattern, replacement, options]` | Replaces by a regular expression. Options (optional), as letters: `i` ignore case, `s` a dot matches a line end, `m` multiline, `x` ignore white space in the pattern, `e` only named groups capture, `d` right to left, `l` culture invariant, `j` ECMAScript. Any other letter does nothing |
 | `["before", text, ...]` | Keeps what is in front of the first of the texts |
 | `strip accents`, `strip brackets` | Removes accents, or text in brackets |
 | `strip html`, `decode html` | Removes tags, or decodes `&amp;` and the like |

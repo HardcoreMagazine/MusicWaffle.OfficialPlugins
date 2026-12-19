@@ -24,7 +24,8 @@ internal sealed class ExtractConfig
     public string? Pattern { get; init; }
     
     /// <summary>
-    /// Options of the pattern, as letters: i (ignore case), s (a dot matches a line end), m (multiline), x (ignore white space in the pattern)
+    /// Options of the pattern, as letters: i (ignore case), s (a dot matches a line end), m (multiline),
+    /// x (ignore white space in the pattern), e (only named groups capture), d (right to left), l (culture invariant), j (ECMAScript)
     /// </summary>
     public string? Options { get; init; }
     

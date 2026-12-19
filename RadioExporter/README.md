@@ -47,7 +47,7 @@ The playback goes on while the file is written.
 - Nothing that came in after the click. For a newer file, click again.
 - The beginning is not lost while the file is written: the player keeps it until the file is complete.
 - A station that sends MP3 is copied as it came. 
-  Any other station (AAC, Ogg, FLAC and so on) is encoded as MP3, at the bitrate it was sent with (rounded to one that MP3 has), but at 320 kbps at most.
+  Any other station (AAC, Ogg, FLAC and so on) is encoded as MP3, at the bitrate it was sent with, rounded to one that MP3 has and then down to 320, 256, 192 or 128 kbps (224 gives 192; a station below 128 keeps the rounded value).
 - Whatever the station sent: music, talk, news, adverts. The file is not cut into songs and no tags are written.
 
 ### The name of the file
