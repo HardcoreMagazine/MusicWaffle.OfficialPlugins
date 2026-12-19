@@ -4,7 +4,7 @@ using MusicWaffle.Plugins;
 namespace MusicWaffle.OfficialPlugins.CoverArtFinder;
 
 /// <summary>
-/// Finds the front cover of tracks on the web: for the tracks selected in a table (the Auto-tag menu) and for the track in the editor
+/// Finds the front cover of tracks on the web: for the tracks selected in a table (the Auto-Tag menu) and for the track in the editor
 /// (a button on the Cover art tab). Entry of the plugin: the application creates it, calls "InitializeAsync" and "ShutdownAsync"
 /// </summary>
 public sealed class CoverArtFinderPlugin : IPlugin

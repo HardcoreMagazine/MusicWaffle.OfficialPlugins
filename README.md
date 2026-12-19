@@ -39,7 +39,7 @@ MusicWaffle looks for plugins when it starts, so a plugin you add, remove or cha
 |---|---|---|---|
 | AutoTagger | Only when "Look up the other tags on the web" is on (it is on by default) | Artist and title of the track | musicbrainz.org |
 | LyricsFinder | When you ask for lyrics, and by itself for the track that is playing when the automatic preview is on (it is on by default) | Artist and title of the track. LRCLIB may also get the album and the length | lrclib.net, music.163.com, api.lyrics.ovh |
-| CoverArtFinder | When you ask for covers (the Auto-tag menu or the button in the track editor) | Album artist and album of the track. Artist and title too when the track has no album or the album gives nothing | musicbrainz.org, coverartarchive.org (the pictures come from archive.org) |
+| CoverArtFinder | When you ask for covers (the Auto-Tag menu or the button in the track editor) | Album artist and album of the track. Artist and title too when the track has no album or the album gives nothing | musicbrainz.org, coverartarchive.org (the pictures come from archive.org) |
 
 No account and no key are needed. 
 Nothing is sent to the authors of MusicWaffle. 

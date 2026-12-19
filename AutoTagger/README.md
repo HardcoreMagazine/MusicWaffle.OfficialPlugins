@@ -30,7 +30,7 @@ The plugin asks for two permissions:
 ## Use
 
 1. Select one or more tracks.
-2. Right-click, then **Auto-tag > Tags from file name**.
+2. Right-click, then **Auto-Tag > Tags from file name**.
 3. A small message tells you what happened.
 
 With the web option on, expect about one second per track: MusicBrainz allows about one request per second, and AutoTagger keeps to that. 

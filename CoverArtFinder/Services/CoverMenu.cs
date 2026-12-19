@@ -4,7 +4,7 @@ using MusicWaffle.Plugins.Services;
 namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Services;
 
 /// <summary>
-/// The menu item of the plugin, in the Auto-tag submenu of a track: it works with one or several tracks and is shown when at least
+/// The menu item of the plugin, in the Auto-Tag submenu of a track: it works with one or several tracks and is shown when at least
 /// one of them can be looked up (it has an artist, and an album or a title)
 /// </summary>
 internal sealed class CoverMenu

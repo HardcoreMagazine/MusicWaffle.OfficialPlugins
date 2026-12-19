@@ -62,7 +62,7 @@ Right-click the lyrics. The items depend on the track:
 
 ### 3. For many tracks at once
 
-Select tracks, right-click, then **Auto-tag > Lyrics**. 
+Select tracks, right-click, then **Auto-Tag > Lyrics**. 
 For every track that has no lyrics, the plugin searches and **writes the lyrics into the file** at once, without a preview and without asking. 
 With several tracks selected, tracks that have lyrics or are marked as having none are skipped. 
 A track that fails does not stop the others.
@@ -139,7 +139,7 @@ The service with the higher quality is asked first. The search stops at the firs
 | Problem | What to check |
 |---|---|
 | Nothing appears for a track | The track needs a title and an artist tag. The services may not have the lyrics. The track may be marked as having no lyrics. The log has the reason |
-| No **Lyrics** item in the Auto-tag menu | The track already has lyrics |
+| No **Lyrics** item in the Auto-Tag menu | The track already has lyrics |
 | **Find lyrics** is missing in the pane menu | The track has lyrics, is marked, or a preview is shown (use Embed into file) |
 | A lyrics text looks wrong | Use **Next provider** to see the text of another service |
 

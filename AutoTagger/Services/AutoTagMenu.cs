@@ -4,7 +4,7 @@ using MusicWaffle.Plugins.Services;
 namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
 
 /// <summary>
-/// The menu item of the plugin, in the Auto-tag submenu of a track: it works with one or several tracks and is shown when the name
+/// The menu item of the plugin, in the Auto-Tag submenu of a track: it works with one or several tracks and is shown when the name
 /// of at least one of them fits a template
 /// </summary>
 internal sealed class AutoTagMenu

@@ -33,7 +33,7 @@ The plugin asks for three permissions:
 ### Several tracks
 
 1. Select one or more tracks.
-2. Right-click, then **Auto-tag > Cover art**.
+2. Right-click, then **Auto-Tag > Cover art**.
 3. A small message tells you what happened.
 
 The tracks of one album share one search and one download. 
@@ -93,7 +93,7 @@ The tracks that were not looked up are counted in "Source did not answer".
 | Setting | What it does |
 |---|---|
 | Size of the cover | Small is about 500 pixels, large about 1200 (large by default). The exact size depends on the source. A larger cover makes the file bigger |
-| Replace the covers tracks already have | Off by default: a track that has a front cover is skipped. This is for the Auto-tag item. The button in the editor fills the editor, and you decide with Apply |
+| Replace the covers tracks already have | Off by default: a track that has a front cover is skipped. This is for the Auto-Tag item. The button in the editor fills the editor, and you decide with Apply |
 | Web sources | One switch per source. The sources are asked from the top, the first one that has a cover wins |
 
 ## How a cover is found
@@ -129,7 +129,7 @@ Built-in source: [Cover Art Archive](https://coverartarchive.org), covers upload
 
 | Problem | What to check |
 |---|---|
-| No **Cover art** item in the Auto-tag menu | None of the selected tracks has an artist and an album or a title, or the plugin is not ticked in Settings > Plugins |
+| No **Cover art** item in the Auto-Tag menu | None of the selected tracks has an artist and an album or a title, or the plugin is not ticked in Settings > Plugins |
 | "No cover found" for an album you know exists | The log has a line "has no cover for" with the album. The tags may be spelled differently (fix them and try again), or the album has no cover in the Cover Art Archive |
 | "Source did not answer" | No network, or the service is down or too busy. A "busy" answer (503 or 429) is tried again twice, after a short pause. After 3 tracks in a row without an answer, the rest of the run is not looked up. Try again later |
 | The button in the editor does nothing | The log says why: too few tags, no cover found, or no more covers than the one shown |

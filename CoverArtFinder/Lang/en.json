@@ -17,7 +17,7 @@
   "Settings_SizeSmall": "Small (about 500 px)",
   "Settings_SizeLarge": "Large (about 1200 px)",
   "Settings_Replace": "Replace the covers tracks already have",
-  "Settings_ReplaceHint": "Off by default: a track that has a front cover is skipped. Only the front cover is ever changed, never another picture, a tag or the lyrics. This is for the Auto-tag item. The Find cover button of the editor fills the editor and you decide with Apply.",
+  "Settings_ReplaceHint": "Off by default: a track that has a front cover is skipped. Only the front cover is ever changed, never another picture, a tag or the lyrics. This is for the Auto-Tag item. The Find cover button of the editor fills the editor and you decide with Apply.",
   "Settings_Sources": "Web sources",
   "Settings_SourcesHint": "The sources are asked from the top, the first one that has a cover wins. To add or change a source put a JSON file with its description into this folder, then switch the plugin off and on:"
 }

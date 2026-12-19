@@ -27,7 +27,7 @@ internal sealed class CoverSettings
     }
     
     /// <summary>
-    /// True: the Auto-tag item puts a new front cover over the one a track has. Off until the user switches it on
+    /// True: the Auto-Tag item puts a new front cover over the one a track has. Off until the user switches it on
     /// </summary>
     public bool Replace
     {
