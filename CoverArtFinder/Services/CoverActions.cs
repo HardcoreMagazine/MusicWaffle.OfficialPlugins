@@ -154,8 +154,10 @@ internal sealed class CoverActions
     }
     
     /// <summary>
-    /// The cover of the sources for the track; null when there is none (counted in the summary and logged), no source answered
-    /// (counted in the summary) or the sources could not be reached for several tracks in a row (the track is counted, nothing is asked).
+    /// The cover of the sources for the track. Null when:
+    /// - the sources answered but have no cover for it (counted in the summary and logged)
+    /// - no source answered (counted in the summary)
+    /// - the sources could not be reached for several tracks in a row (the track is counted and nothing is asked)
     /// A track of an album that was searched already gets the result of that search
     /// </summary>
     private async Task<CoverImage?> FindOnWebAsync(TrackInfo track, CoverQuery query, Dictionary<string, CoverImage?> found, CoverRunSummary summary)

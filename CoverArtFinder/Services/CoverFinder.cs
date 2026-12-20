@@ -20,7 +20,7 @@ internal sealed class CoverFinder
     private readonly CoverSettings _settings;
     private readonly IPluginLog _log;
     
-    // key of the track -> where "FindNextAsync" stopped
+    // maps the key of a track to the place where "FindNextAsync" stopped
     private readonly Dictionary<string, CoverCycle> _cycles = [];
     private readonly Lock _gate = new();
     

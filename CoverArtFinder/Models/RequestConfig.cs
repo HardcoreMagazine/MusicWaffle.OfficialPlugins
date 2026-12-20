@@ -51,14 +51,13 @@ internal sealed class RequestConfig
     public string? Skip { get; init; }
     
     /// <summary>
-    /// Value name -> path of its value in a result. The values are for "images" (and "label"): "{name}" in an address stands for the value
-    /// (encoded). A path that leads to several values gives them joined with ", ". A result that lacks a value an address needs gives
-    /// no picture through that address
+    /// Maps a value name to the path of its value in a result. The values are for "images" (and "label"): "{name}" in an address stands for the value (encoded).
+    /// A path that leads to several values gives them joined with ", ". A result that lacks a value an address needs gives no picture through that address
     /// </summary>
     public Dictionary<string, string> Fields { get; init; } = [];
     
     /// <summary>
-    /// Value name -> changes of its text, applied one after another (a name, or a list with its arguments: ["replace", "a", "b"])
+    /// Maps a value name to the changes of its text, applied one after another (a name, or a list with its arguments: ["replace", "a", "b"])
     /// </summary>
     public Dictionary<string, List<JsonElement>> Filters { get; init; } = [];
     

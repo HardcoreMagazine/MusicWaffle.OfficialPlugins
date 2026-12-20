@@ -4,10 +4,12 @@ using MusicWaffle.OfficialPlugins.LyricsFinder.Models;
 namespace MusicWaffle.OfficialPlugins.LyricsFinder.Services;
 
 /// <summary>
-/// Chooses the result of a JSON search that fits the track: takes the list of results ("candidates"), the data of the
-/// song ("item"), drops what does not pass "require" and "skip" (and a result without lyrics, when the request reads
-/// lyrics from it, or without a value "take" needs), and with "match" the title, the artist and the length have to be close; the best one wins: title and
-/// artist count most, then the kinds of lyrics, then the length. Without "match" the first result that is not dropped wins
+/// Chooses the result of a JSON search that fits the track.
+/// It takes the list of results ("candidates") and the data of the song ("item"), and drops what does not pass "require" and "skip"
+/// (and a result without lyrics, when the request reads lyrics from it, or without a value "take" needs).
+/// With "match", the title, the artist and the length have to be close; the best one wins:
+/// title and artist count most, then the kinds of lyrics, then the length.
+/// Without "match" the first result that is not dropped wins
 /// </summary>
 internal sealed class ResultChooser
 {
@@ -141,7 +143,7 @@ internal sealed class ResultChooser
     }
     
     /// <summary>
-    /// Null when the result is too different from the track, otherwise higher = closer
+    /// Null when the result is too different from the track, otherwise a score: the higher, the closer
     /// </summary>
     private double? Score(JsonElement item, LyricsQuery query)
     {

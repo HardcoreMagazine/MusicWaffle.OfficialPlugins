@@ -61,7 +61,7 @@ internal sealed class RequestConfig
     public string? Synced { get; init; }
     
     /// <summary>
-    /// Json, for a lookup: variable name -> path of its value in the chosen result
+    /// Json, for a lookup: maps a variable name to the path of its value in the chosen result
     /// </summary>
     public Dictionary<string, string> Take { get; init; } = [];
     

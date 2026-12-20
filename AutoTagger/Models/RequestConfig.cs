@@ -44,13 +44,13 @@ internal sealed class RequestConfig
     public string? Skip { get; init; }
     
     /// <summary>
-    /// Tag name -> path of its value in the chosen result. The names: album, albumArtist, publisher, genre, number, numberOfTotal, year.
+    /// Maps a tag name to the path of its value in the chosen result. The names: album, albumArtist, publisher, genre, number, numberOfTotal, year.
     /// A path that leads to several values (with "*") gives them joined with ", "
     /// </summary>
     public Dictionary<string, string> Fields { get; init; } = [];
     
     /// <summary>
-    /// Tag name -> changes of its text, applied one after another (a name, or a list with its arguments: ["replace", "a", "b"])
+    /// Maps a tag name to the changes of its text, applied one after another (a name, or a list with its arguments: ["replace", "a", "b"])
     /// </summary>
     public Dictionary<string, List<JsonElement>> Filters { get; init; } = [];
     

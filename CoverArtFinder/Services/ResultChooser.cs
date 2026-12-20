@@ -4,10 +4,11 @@ using MusicWaffle.OfficialPlugins.CoverArtFinder.Models;
 namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Services;
 
 /// <summary>
-/// Puts the results of a search that fit the track in order: takes the list of results ("candidates"), the data of the result ("item"),
-/// drops what does not pass "require" and "skip", and with "match" the title, the album, the artist and the length have to be close; the
-/// closest comes first: the title, the album and the artist count most, then the length. Without "match" the results that are not
-/// dropped stay in the order of the answer
+/// Puts the results of a search that fit the track in order.
+/// It takes the list of results ("candidates") and the data of each result ("item"), and drops what does not pass "require" and "skip".
+/// With "match", the title, the album, the artist and the length have to be close; the closest comes first
+/// (the title, the album and the artist count most, then the length).
+/// Without "match" the results that are not dropped stay in the order of the answer
 /// </summary>
 internal sealed class ResultChooser
 {
@@ -93,7 +94,7 @@ internal sealed class ResultChooser
     }
     
     /// <summary>
-    /// Null when the result is too different from the track, otherwise higher = closer
+    /// Null when the result is too different from the track, otherwise a score: the higher, the closer
     /// </summary>
     private double? Score(JsonElement item, CoverQuery query)
     {

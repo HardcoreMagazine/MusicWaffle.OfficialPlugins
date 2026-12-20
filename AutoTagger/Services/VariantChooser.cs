@@ -4,8 +4,8 @@ using MusicWaffle.OfficialPlugins.AutoTagger.Models;
 namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
 
 /// <summary>
-/// Chooses, among the places a song is in (the releases of a recording), the one that gives the album, the track number and so on:
-/// the variants that pass "require" are compared; a variant whose album looks like the album of the track wins over the others,
+/// Chooses, among the places a song is in (the releases of a recording), the one that gives the album, the track number and so on.
+/// Only the variants that pass "require" are compared. The order of preference: a variant whose album looks like the album of the track,
 /// then the one that passes more of "prefer", then the one with the smallest "oldest" date, then the first
 /// </summary>
 internal sealed class VariantChooser

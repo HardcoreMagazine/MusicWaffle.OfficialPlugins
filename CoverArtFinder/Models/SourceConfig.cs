@@ -38,14 +38,14 @@ internal sealed class SourceConfig
     public Dictionary<string, string> Headers { get; init; } = [];
     
     /// <summary>
-    /// What "{size}" stands for in an address: "small" and "large" (the two sizes the user can choose) -> the text to put into the
-    /// address ("500", "1200"). Needed when an address uses "{size}"
+    /// What "{size}" stands for in an address. Maps "small" and "large" (the two sizes the user can choose) to the text to put into the address ("500", "1200").
+    /// Needed when an address uses "{size}"
     /// </summary>
     public Dictionary<string, string> Sizes { get; init; } = [];
     
     /// <summary>
-    /// Values for the web addresses, made from the track: "artist", "albumartist", "title", "album", "duration" (seconds, empty when
-    /// not known) and "query" ("albumartist - album", "artist - title" when the track has no album) exist without being listed here.
+    /// Values for the web addresses, made from the track: "artist", "albumartist", "title", "album", "duration" (seconds, empty when not known)
+    /// and "query" ("albumartist - album", or "artist - title" when the track has no album). These exist without being listed here.
     /// A variable listed here replaces the one of the same name
     /// </summary>
     public Dictionary<string, VariableConfig> Variables { get; init; } = [];

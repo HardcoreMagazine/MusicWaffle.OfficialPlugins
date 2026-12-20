@@ -121,8 +121,10 @@ internal sealed class AutoTagActions
     }
     
     /// <summary>
-    /// The tags of the web sources for the track; null when there are none (counted in the summary and logged), no source answered
-    /// (counted in the summary) or the sources could not be reached for several tracks in a row (the track is counted, nothing is asked)
+    /// The tags of the web sources for the track. Null when:
+    /// - the sources answered but have no tags for it (counted in the summary and logged)
+    /// - no source answered (counted in the summary)
+    /// - the sources could not be reached for several tracks in a row (the track is counted and nothing is asked)
     /// </summary>
     private async Task<TagValues?> FindOnWebAsync(TrackInfo track, TagValues named, TagRunSummary summary)
     {

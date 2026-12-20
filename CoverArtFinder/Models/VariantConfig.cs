@@ -1,9 +1,9 @@
 ﻿namespace MusicWaffle.OfficialPlugins.CoverArtFinder.Models;
 
 /// <summary>
-/// The place where a song is, when it is in several (releases of a recording): one of them gives the album and so the cover.
-/// The best one wins: the one whose album looks like the album of the track, then the one that meets the most of "prefer", then
-/// the oldest, then the first
+/// How to pick one release (a "variant") when a song is on several of them: that one gives the album and so the cover.
+/// The best variant wins: first the one whose album looks like the album of the track, then the one that meets the most "prefer" conditions,
+/// then the oldest, then the first
 /// </summary>
 internal sealed class VariantConfig
 {
@@ -34,7 +34,7 @@ internal sealed class VariantConfig
     public string? Oldest { get; init; }
     
     /// <summary>
-    /// Value name -> path of its value inside the chosen variant. A value found here replaces the one of "fields" of the request
+    /// Maps a value name to the path of its value inside the chosen variant. A value found here replaces the one of "fields" of the request
     /// </summary>
     public Dictionary<string, string> Fields { get; init; } = [];
 }

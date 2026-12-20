@@ -6,10 +6,10 @@ using MusicWaffle.OfficialPlugins.AutoTagger.Models;
 namespace MusicWaffle.OfficialPlugins.AutoTagger.Services;
 
 /// <summary>
-/// A template for a file name (without its extension), like "%artist% - %title%": the text outside the % marks has to be in the
-/// name as it is (case does not matter, a run of spaces is one space), the names between % marks say where a tag is: artist, title,
-/// album, albumartist, number (digits) and year (four digits). Every name may be used once, and two names need some text between
-/// them. A name that fits is cut into the tags
+/// A template for a file name (without its extension), like "%artist% - %title%".
+/// The text outside the % marks has to be in the name as it is (case does not matter, a run of spaces counts as one space).
+/// The names between % marks say where a tag is: artist, title, album, albumartist, number (digits) and year (four digits).
+/// Every name may be used once, and two names need some text between them. A name that fits is cut into the tags
 /// </summary>
 internal sealed partial class NameTemplate
 {

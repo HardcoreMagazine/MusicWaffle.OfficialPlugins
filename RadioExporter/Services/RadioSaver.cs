@@ -4,10 +4,10 @@ using MusicWaffle.Plugins.Services;
 namespace MusicWaffle.OfficialPlugins.RadioExporter.Services;
 
 /// <summary>
-/// What the menu item does: writes everything the player holds of the station into an MP3 file in the folder of the settings, as it was at
-/// the click (what comes in while the file is written is not in it, and the beginning is not dropped meanwhile). The file is written
-/// as "name.mp3.part" and gets its name when it is complete, so a save that fails or is cancelled leaves nothing. One save at a time:
-/// a click while another save is working is ignored
+/// What the menu item does: writes everything the player holds of the station into an MP3 file in the folder of the settings.
+/// The file has the content as it was at the click: what comes in while it is written is not in it, and the beginning is not dropped meanwhile.
+/// The file is written as "name.mp3.part" and gets its name when it is complete, so a save that fails or is cancelled leaves nothing.
+/// One save at a time: a click while another save is working is ignored
 /// </summary>
 internal sealed class RadioSaver
 {

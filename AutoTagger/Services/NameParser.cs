@@ -22,7 +22,7 @@ internal sealed class NameParser
     private readonly IPluginLog _log;
     private readonly IReadOnlyList<NameTemplate> _builtIn;
     
-    // text of a template of the user -> the template, null when the text is not usable
+    // maps the text of a user template to the template; null when the text is not usable
     private readonly Dictionary<string, NameTemplate?> _custom = [];
     private readonly Lock _gate = new();
     

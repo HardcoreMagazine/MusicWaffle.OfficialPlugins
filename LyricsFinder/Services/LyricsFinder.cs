@@ -19,11 +19,11 @@ internal sealed class LyricsFinder
     private readonly LyricsSettings _settings;
     private readonly IPluginLog _log;
     
-    // key of the track -> what was found and the place of the source in "_providers"
+    // maps the key of a track to what was found and the place of the source in "_providers"
     private readonly Dictionary<string, (LyricsResult Result, int Index)> _found = [];
     private readonly HashSet<string> _missed = [];
     
-    // key of the track -> the lyrics the user has and the place of the source where the next call of "FindNextAsync" goes on
+    // maps the key of a track to the lyrics the user has and the place of the source where the next call of "FindNextAsync" goes on
     private readonly Dictionary<string, (LyricsResult Current, int Next)> _resume = [];
     private readonly Lock _gate = new();
     

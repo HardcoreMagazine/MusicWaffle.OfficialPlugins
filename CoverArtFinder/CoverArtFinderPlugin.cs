@@ -25,8 +25,8 @@ public sealed class CoverArtFinderPlugin : IPlugin
         _texts = new PluginTexts(context.PluginFolder, context.Log);
         _texts.Load(context.Language);
         
-        // the sources are files: the ones that come with the plugin, then the ones of the user (a file of the same name replaces
-        // the one of the plugin). A source a file can not describe: a class that implements "ICoverProvider", added to this list
+        // the sources are files: first the ones that come with the plugin, then the user's own (a file of the same name replaces the plugin's one).
+        // A source that a file cannot describe is a class that implements "ICoverProvider"; add it to this list
         var userProviders = Path.Combine(context.DataFolder, ProvidersFolderName);
         Directory.CreateDirectory(userProviders);
         var providers = 

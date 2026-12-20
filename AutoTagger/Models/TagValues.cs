@@ -50,7 +50,7 @@ internal sealed class TagValues
     public string? Year { get; init; }
     
     /// <summary>
-    /// The values of a provider file: the names of "FieldNames" (not case sensitive) to the text of the tag
+    /// The values of a provider file: maps the names of "FieldNames" (not case sensitive) to the text of the tag
     /// </summary>
     public static TagValues FromFields(IReadOnlyDictionary<string, string> fields)
     {

@@ -41,10 +41,10 @@ internal sealed class ProviderConfig
     public Dictionary<string, VariableConfig> Variables { get; init; } = [];
     
     /// <summary>
-    /// A search that finds the song first (for sources that need an id or an address of the song). Its "take" values
-    /// become variables for the requests. Written as one search or as a list of searches: they are tried in order, the first
-    /// one that finds the song wins (the first asks for "artist - title", the next ones for other forms of the same).
-    /// Every search takes the same values. Nothing found by any = the source has no lyrics for the track
+    /// A search that finds the song first (for sources that need an id or an address of the song). Its "take" values become variables for the requests.
+    /// Written as one search or as a list of searches, tried in order: the first one that finds the song wins
+    /// (the first asks for "artist - title", the next ones for other forms of the same). Every search takes the same values.
+    /// If none of them finds the song, the source has no lyrics for the track
     /// </summary>
     [JsonPropertyName("lookup")]
     [JsonConverter(typeof(SingleOrListConverter<RequestConfig>))]
